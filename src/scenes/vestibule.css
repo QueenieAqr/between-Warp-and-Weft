@@ -1,0 +1,96 @@
+/* ============ 过场落脚点（第三阶段前的占位场景） ============ */
+
+.vestibule {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: var(--pad-x);
+  background: radial-gradient(110% 90% at 50% 42%, #152624 0%, var(--c-ink) 52%, var(--c-ink-2) 100%);
+}
+
+.vestibule__warp {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(239, 233, 219, 0.045) 0 1px,
+    transparent 1px 88px
+  );
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%);
+  animation: vest-warp-in 1.8s var(--ease-tension) both;
+}
+
+.vestibule__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff5e0;
+  pointer-events: none;
+  animation: vest-flash 1.05s ease-out both;
+}
+
+.vestibule__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 34rem;
+  animation: rise-soft 0.9s var(--ease-tension) 0.25s both;
+}
+
+.vestibule__kicker {
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.28em;
+  color: var(--c-gold-light);
+}
+
+.vestibule__title {
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+  color: var(--c-silk);
+}
+
+.vestibule__text {
+  max-width: 30em;
+  font-family: var(--f-narr);
+  font-size: 18px;
+  line-height: 1.95;
+  color: var(--c-silk-dim);
+}
+
+.vestibule__inner .btn-line {
+  margin-top: 12px;
+  padding: 15px 26px 15px 22px;
+  font-size: 18px;
+  letter-spacing: 0.2em;
+}
+
+@keyframes vest-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vest-warp-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vestibule__flash {
+    display: none;
+  }
+}

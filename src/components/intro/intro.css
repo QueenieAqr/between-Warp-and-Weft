@@ -1,0 +1,296 @@
+/* ============ 品牌开场动画：一缕丝线，织出千年 ============ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b1513;
+  color: var(--c-silk);
+  user-select: none;
+}
+
+.intro__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.intro__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 46%, transparent 46%, rgba(5, 10, 9, 0.66) 100%);
+}
+
+.intro__caption {
+  position: absolute;
+  left: clamp(22px, 4vw, 64px);
+  bottom: clamp(22px, 4vh, 44px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--f-narr);
+  font-size: 15px;
+  letter-spacing: 0.34em;
+  color: rgba(239, 233, 219, 0.56);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.5s linear,
+    transform 0.6s var(--ease-tension);
+}
+
+.intro__caption.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.intro__caption i {
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c-gold), rgba(200, 160, 86, 0));
+}
+
+.intro__brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 3vh;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s linear;
+}
+
+.intro__brand.is-on {
+  opacity: 1;
+}
+
+.intro__kicker {
+  font-family: var(--f-narr);
+  font-size: clamp(14px, 1.2vw, 17px);
+  letter-spacing: 0.4em;
+  color: rgba(239, 233, 219, 0.6);
+  opacity: 0;
+}
+
+.intro__brand.is-on .intro__kicker {
+  animation: intro-fade-up 0.9s var(--ease-tension) both;
+  animation-delay: 0.05s;
+}
+
+.intro__title {
+  display: flex;
+  gap: clamp(8px, 1.5vw, 24px);
+  margin-top: clamp(14px, 2.4vh, 26px);
+  font-family: var(--f-main);
+  font-weight: 400;
+  font-size: clamp(54px, 8.4vw, 116px);
+  line-height: 1.08;
+  letter-spacing: 0.05em;
+  color: #f2ecde;
+  text-shadow: 0 2px 34px rgba(0, 0, 0, 0.55);
+}
+
+.intro__char {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.02em;
+}
+
+.intro__char > span {
+  display: inline-block;
+  transform: translateY(112%);
+}
+
+.intro__brand.is-on .intro__char > span {
+  animation: intro-char-in 1s var(--ease-tension) both;
+  animation-delay: calc(var(--i) * 120ms + 140ms);
+}
+
+@keyframes intro-char-in {
+  0% {
+    transform: translateY(112%);
+    opacity: 0.2;
+  }
+  70% {
+    transform: translateY(-3%);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.intro__seal {
+  margin-top: clamp(12px, 2vh, 20px);
+  opacity: 0;
+  transform: scale(1.25) rotate(-2deg);
+}
+
+.intro__brand.is-on .intro__seal {
+  animation: intro-seal-in 0.62s cubic-bezier(0.2, 1.3, 0.3, 1) both;
+  animation-delay: 0.78s;
+}
+
+@keyframes intro-seal-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.3) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.intro__en {
+  margin-top: 14px;
+  font-family: var(--f-latin);
+  font-weight: 500;
+  font-size: clamp(17px, 1.7vw, 23px);
+  letter-spacing: 0.24em;
+  color: var(--c-gold-light);
+  opacity: 0;
+}
+
+.intro__brand.is-on .intro__en {
+  animation: intro-fade-up 0.8s var(--ease-tension) both;
+  animation-delay: 0.92s;
+}
+
+.intro__tagline {
+  margin-top: 14px;
+  font-family: var(--f-main);
+  font-size: clamp(16px, 1.45vw, 21px);
+  letter-spacing: 0.42em;
+  color: rgba(239, 233, 219, 0.8);
+  opacity: 0;
+}
+
+.intro__brand.is-on .intro__tagline {
+  animation: intro-fade-up 0.9s var(--ease-tension) both;
+  animation-delay: 1.08s;
+}
+
+@keyframes intro-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.intro__actions {
+  margin-top: clamp(24px, 4.2vh, 46px);
+  min-height: 46px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.7s linear,
+    transform 0.7s var(--ease-tension);
+  pointer-events: none;
+}
+
+.intro__actions.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.intro--short .intro__kicker,
+.intro--short .intro__char > span,
+.intro--short .intro__seal,
+.intro--short .intro__en,
+.intro--short .intro__tagline,
+.intro--short .intro__actions {
+  animation-duration: 0.55s !important;
+  animation-delay: 0s !important;
+}
+
+.intro__skip {
+  position: absolute;
+  right: clamp(18px, 3vw, 42px);
+  bottom: calc(clamp(18px, 3.2vh, 36px) + 58px);
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(239, 233, 219, 0.28);
+  background: none;
+  color: rgba(239, 233, 219, 0.62);
+  font-family: var(--f-main);
+  font-size: 13.5px;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition:
+    color 0.2s linear,
+    border-color 0.2s linear;
+}
+
+.intro__skip:hover {
+  color: var(--c-silk);
+  border-color: var(--c-gold);
+}
+
+.intro__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #f4eee0;
+  clip-path: inset(0 50% 0 50%);
+  opacity: 0;
+}
+
+.intro.is-leaving .intro__veil {
+  animation: intro-veil 0.5s var(--ease-passage) both;
+}
+
+.intro.is-leaving .intro__brand,
+.intro.is-leaving .intro__skip,
+.intro.is-leaving .intro__caption {
+  opacity: 0;
+  transition: opacity 0.24s linear;
+}
+
+@keyframes intro-veil {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 50% 0 50%);
+  }
+  68% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__brand,
+  .intro__brand.is-on .intro__kicker,
+  .intro__brand.is-on .intro__char > span,
+  .intro__brand.is-on .intro__seal,
+  .intro__brand.is-on .intro__en,
+  .intro__brand.is-on .intro__tagline,
+  .intro__actions {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+  .intro.is-leaving .intro__veil {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,387 @@
+/* ============ 数字作品卡（收匹 · 题签） ============ */
+
+.card-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--c-silk);
+  background: radial-gradient(120% 95% at 24% 14%, #182c29 0%, #101d1b 48%, #0b1513 100%);
+}
+
+.card-scene__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  height: 100%;
+  padding: clamp(16px, 2.8vh, 32px) 84px clamp(16px, 2.8vh, 32px) var(--pad-x);
+}
+
+.card-scene__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.card-frame {
+  height: min(85vh, 830px);
+  aspect-ratio: 800 / 1120;
+  max-width: 100%;
+  background: #0b1513;
+  box-shadow:
+    0 42px 80px -30px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(239, 233, 219, 0.08);
+}
+
+.card-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 233, 219, 0.2) transparent;
+}
+
+.card-side__kicker {
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.26em;
+  color: var(--c-gold-light);
+}
+
+.card-side__title {
+  margin-top: 6px;
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: var(--c-silk);
+}
+
+.card-side__lead {
+  margin-top: 10px;
+  font-family: var(--f-narr);
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: rgba(239, 233, 219, 0.8);
+  max-width: 22em;
+}
+
+.card-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(239, 233, 219, 0.3);
+  transition: border-color 0.25s linear;
+}
+
+.card-field:focus-within {
+  border-color: var(--c-gold);
+}
+
+.card-field__label {
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: var(--c-gold-light);
+}
+
+.card-field__input {
+  width: 100%;
+  padding: 0 44px 0 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--c-silk);
+  font-family: var(--f-main);
+  font-size: 30px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+}
+
+.card-field__input::placeholder {
+  color: rgba(239, 233, 219, 0.3);
+}
+
+.card-field__count {
+  position: absolute;
+  right: 2px;
+  bottom: 18px;
+  font-family: var(--f-latin);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--c-silk-faint);
+}
+
+.card-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.card-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.card-facts dt {
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: var(--c-silk-faint);
+}
+
+.card-facts dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  color: var(--c-silk);
+}
+
+.fact-swatches {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.fact-swatches i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* —— 题句 —— */
+
+.card-poem {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.card-poem__label {
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  color: var(--c-gold-light);
+}
+
+.card-poem__text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--f-narr);
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--c-silk);
+  animation: card-poem-in 0.45s var(--ease-tension) both;
+}
+
+@keyframes card-poem-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-poem__swap {
+  flex: none;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(239, 233, 219, 0.25);
+  background: none;
+  color: var(--c-silk-faint);
+  font-family: var(--f-main);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    color 0.2s linear,
+    border-color 0.2s linear;
+}
+
+.card-poem__swap:hover {
+  color: var(--c-silk);
+  border-color: var(--c-gold);
+}
+
+/* —— 织女评语（丝地小笺，接续工坊的亮场） —— */
+
+.card-voice {
+  --cv-a: #e1e9e5;
+  --cv-b: #c4d5cf;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 14px 12px 8px;
+  color: #1a2421;
+  background: linear-gradient(140deg, var(--cv-a), var(--cv-b));
+  box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.7);
+}
+
+.card-voice--song {
+  --cv-a: #e1e9e5;
+  --cv-b: #c4d5cf;
+}
+
+.card-voice--ming {
+  --cv-a: #f2ead7;
+  --cv-b: #dccdaa;
+}
+
+.card-voice--qing {
+  --cv-a: #ebe1dc;
+  --cv-b: #cfc0c0;
+}
+
+.card-voice .card-voice__figure {
+  flex: none;
+  align-self: flex-end;
+  width: 53px;
+  height: 112px;
+  min-width: 0;
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(23, 33, 31, 0.14));
+}
+
+.card-voice__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.card-voice__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.card-voice__name {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  color: #17211f;
+}
+
+.card-voice__era {
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: rgba(23, 33, 31, 0.56);
+}
+
+.card-voice__text {
+  font-family: var(--f-narr);
+  font-size: 14px;
+  line-height: 1.72;
+  color: rgba(23, 33, 31, 0.88);
+  animation: card-poem-in 0.45s var(--ease-tension) both;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+
+.card-side__hint {
+  font-family: var(--f-latin);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--c-silk-faint);
+}
+
+.card-side__status {
+  min-height: 1.7em;
+  margin-top: 8px;
+  font-family: var(--f-narr);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--c-gold-light);
+  word-break: break-all;
+}
+
+.card-side__links {
+  display: flex;
+  gap: 24px;
+  margin-top: 6px;
+}
+
+.card-link {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(239, 233, 219, 0.25);
+  background: none;
+  color: var(--c-silk-dim);
+  font-family: var(--f-main);
+  font-size: 14.5px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition:
+    color 0.2s linear,
+    border-color 0.2s linear;
+}
+
+.card-link:hover {
+  color: var(--c-silk);
+  border-color: var(--c-gold);
+}
+
+@media (max-width: 1024px) {
+  .card-scene {
+    overflow-y: auto;
+  }
+
+  .card-scene__body {
+    grid-template-columns: 1fr;
+    height: auto;
+    padding: 18px var(--pad-x) 48px;
+  }
+
+  .card-frame {
+    height: auto;
+    width: min(100%, 420px);
+  }
+
+  .card-side {
+    overflow: visible;
+  }
+
+  .card-scene .warp-index {
+    display: none;
+  }
+}

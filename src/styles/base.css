@@ -1,0 +1,305 @@
+/* 全局基础与系统组件（按钮、印、经线索引） */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-ink);
+  color: var(--c-silk);
+  font-family: var(--f-main);
+  font-size: var(--t-body);
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--c-cinnabar);
+  color: #fbf3e6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 4px;
+}
+
+/* ---------- 主按钮：一根拉紧的线 ---------- */
+
+.btn-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 30px 17px 26px;
+  border: 1px solid rgba(239, 233, 219, 0.4);
+  border-radius: 0;
+  color: var(--c-silk);
+  font-family: var(--f-main);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  background: rgba(239, 233, 219, 0.02);
+  transition:
+    border-color var(--dur-micro) var(--ease-tension),
+    background-color var(--dur-micro) linear,
+    transform var(--dur-micro) var(--ease-tension),
+    box-shadow var(--dur-state) var(--ease-tension),
+    opacity var(--dur-state) linear;
+}
+
+.btn-line::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-gold-light), transparent);
+  transform: scaleX(0.16);
+  opacity: 0;
+  transition:
+    transform var(--dur-state) var(--ease-tension),
+    opacity var(--dur-state) linear;
+}
+
+.btn-line:hover {
+  border-color: var(--c-gold);
+  background: rgba(200, 160, 86, 0.09);
+  box-shadow:
+    0 0 0 1px rgba(200, 160, 86, 0.22),
+    0 0 36px -8px rgba(232, 201, 142, 0.4);
+}
+
+.btn-line:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.btn-line:active {
+  transform: translateY(1px);
+  background: rgba(200, 160, 86, 0.14);
+}
+
+.btn-line:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn-line__glyph {
+  flex: none;
+  width: 28px;
+  height: 10px;
+  color: var(--c-gold-light);
+}
+
+/* ---------- 印：朱砂只作印 ---------- */
+
+.seal {
+  --seal-size: 44px;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  width: var(--seal-size);
+  height: var(--seal-size);
+  padding: calc(var(--seal-size) * 0.11);
+  border-radius: 1.5px;
+  /* 印面用思源宋体重字重，缩小后仍清晰 */
+  background:
+    radial-gradient(120% 120% at 18% 12%, rgba(255, 168, 132, 0.35), transparent 46%),
+    linear-gradient(152deg, #c8482f, var(--c-cinnabar) 46%, var(--c-cinnabar-deep));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 214, 0.3),
+    inset 0 0 calc(var(--seal-size) * 0.22) rgba(74, 12, 5, 0.42);
+  color: #f8eedf;
+  font-family: var(--f-bold);
+  font-weight: 900;
+  font-size: calc(var(--seal-size) * 0.3);
+  line-height: 1;
+  transform: rotate(-1.5deg);
+  user-select: none;
+}
+
+/* 印文自右向左、自上而下：经 纬 / 之 间 */
+.seal__c1 {
+  grid-column: 2;
+  grid-row: 1;
+}
+.seal__c2 {
+  grid-column: 2;
+  grid-row: 2;
+}
+.seal__c3 {
+  grid-column: 1;
+  grid-row: 1;
+}
+.seal__c4 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* ---------- 经线索引 ---------- */
+
+.warp-index {
+  position: absolute;
+  right: clamp(14px, 1.7vw, 30px);
+  top: 50%;
+  z-index: var(--z-ui);
+  transform: translateY(-50%);
+}
+
+.warp-index::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  bottom: -18px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(239, 233, 219, 0.2), transparent);
+}
+
+.warp-index ol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.warp-index li {
+  position: relative;
+  writing-mode: vertical-rl;
+  font-size: 12.5px;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  color: var(--c-silk-faint);
+  transition: color var(--dur-state) linear;
+}
+
+.warp-index li.is-current {
+  color: var(--c-silk);
+}
+
+.warp-index li.is-locked {
+  color: rgba(239, 233, 219, 0.36);
+}
+
+.warp-index__shuttle {
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  width: 5px;
+  height: 11px;
+  margin-left: -2.5px;
+  background: var(--c-gold-light);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  box-shadow: 0 0 10px rgba(232, 201, 142, 0.9);
+}
+
+.warp-index__link {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: color var(--dur-state) linear;
+}
+
+.warp-index li:not(.is-locked):hover {
+  color: var(--c-silk);
+}
+
+/* 亮场（工坊）配色 */
+.warp-index--light li {
+  color: rgba(23, 33, 31, 0.56);
+}
+
+.warp-index--light li.is-current {
+  color: #141c1a;
+}
+
+.warp-index--light li.is-locked {
+  color: rgba(23, 33, 31, 0.3);
+}
+
+.warp-index--light::before {
+  background: linear-gradient(180deg, transparent, rgba(23, 33, 31, 0.28), transparent);
+}
+
+.warp-index--light .warp-index__shuttle {
+  background: var(--c-cinnabar);
+  box-shadow: 0 0 8px rgba(189, 59, 42, 0.45);
+}
+
+.warp-index--light li:not(.is-locked):hover {
+  color: #141c1a;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

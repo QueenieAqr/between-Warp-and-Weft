@@ -1,0 +1,585 @@
+/* ============ 历史工坊（丝地亮场） ============ */
+
+.workshop {
+  --ws-ink: #17211f;
+  --ws-ink-soft: rgba(23, 33, 31, 0.74);
+  --ws-ink-faint: rgba(23, 33, 31, 0.48);
+  --ws-line: rgba(23, 33, 31, 0.2);
+  --ws-line-strong: rgba(23, 33, 31, 0.48);
+  --ws-accent: #a93424;
+  --ws-gold: #96722f;
+  --ws-warp: #2c5d58;
+  --ws-weft: #b5402d;
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ws-ink);
+  background: radial-gradient(125% 100% at 22% 36%, var(--ws-a) 0%, var(--ws-b) 55%, var(--ws-c) 100%);
+}
+
+.workshop--song {
+  --ws-a: #e1e9e5;
+  --ws-b: #cbdad4;
+  --ws-c: #b2c8c2;
+}
+
+.workshop--ming {
+  --ws-a: #f2ead7;
+  --ws-b: #e2d5b8;
+  --ws-c: #cfbe99;
+}
+
+.workshop--qing {
+  --ws-a: #ebe1dc;
+  --ws-b: #d8cac9;
+  --ws-c: #c2b4bd;
+}
+
+.workshop :focus-visible {
+  outline-color: var(--ws-accent);
+}
+
+.workshop__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ws-ink);
+  pointer-events: none;
+}
+
+/* —— 入场：逐块柔焦显现，光晕由浓转散 ——
+   元素从透明到不透明，同时 blur 由 8px 收清，box-shadow 的光晕向外散开并消退。
+   顺序：左侧画面（布景 + 织女）→ 时代题名 → 文字框主体 → 按钮 → 进度。 */
+
+.ws-reveal,
+.workshop__backdrop {
+  opacity: 0;
+  filter: blur(8px);
+  box-shadow: 0 0 130px 48px rgba(255, 243, 216, 0.85);
+  transition:
+    opacity var(--rv-dur, 1.6s) ease var(--rv-delay, 0s),
+    filter var(--rv-dur, 1.6s) ease var(--rv-delay, 0s),
+    box-shadow var(--rv-dur, 1.6s) ease var(--rv-delay, 0s);
+}
+
+.workshop:not([data-ready="true"]) .ws-reveal {
+  pointer-events: none;
+}
+
+.workshop[data-ready="true"] .ws-reveal,
+.workshop[data-ready="true"] .workshop__backdrop {
+  opacity: 1;
+  filter: blur(0);
+  box-shadow: 0 0 30px 0 rgba(255, 243, 216, 0);
+}
+
+.workshop__backdrop {
+  --rv-delay: 0.12s;
+  --rv-dur: 1.9s;
+}
+
+.workshop .warp-index {
+  opacity: 0;
+  transition: opacity 1.4s ease 2.5s;
+}
+
+.workshop[data-ready="true"] .warp-index {
+  opacity: 1;
+}
+
+/* —— 织女 —— */
+
+.workshop__figure {
+  position: absolute;
+  left: clamp(20px, 5.2vw, 104px);
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: min(88vh, 820px);
+  margin: 0;
+  pointer-events: none;
+  --rv-delay: 0.12s;
+  --rv-dur: 1.9s;
+}
+
+.weaver {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 26px rgba(23, 33, 31, 0.14));
+}
+
+.weaver__ribbon {
+  transform-box: fill-box;
+  transform-origin: 100% 0%;
+  animation: ws-ribbon 6.5s ease-in-out infinite alternate;
+}
+
+.weaver__thread {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: ws-thread 5s ease-in-out infinite alternate;
+}
+
+/* —— 右栏：对话与任务 —— */
+
+.workshop__panel {
+  position: absolute;
+  top: clamp(40px, 9vh, 96px);
+  bottom: clamp(36px, 7vh, 72px);
+  right: clamp(56px, 6.2vw, 112px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: min(46vw, 620px);
+  padding-left: clamp(16px, 2vw, 34px);
+  border-left: 1px solid var(--ws-line);
+}
+
+.workshop__title {
+  font-size: clamp(34px, 3.7vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: var(--ws-ink);
+}
+
+.workshop__head {
+  --rv-delay: 1.25s;
+  --rv-dur: 1.6s;
+}
+
+.workshop__talk {
+  margin-top: clamp(16px, 3vh, 32px);
+  padding-top: clamp(14px, 2.4vh, 24px);
+  border-top: 1px solid var(--ws-line);
+  --rv-delay: 1.75s;
+  --rv-dur: 1.6s;
+}
+
+.workshop__taskarea {
+  --rv-delay: 2.35s;
+  --rv-dur: 1.5s;
+}
+
+.workshop__foot {
+  --rv-delay: 2.8s;
+  --rv-dur: 1.3s;
+}
+
+.workshop__speaker {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.workshop__name {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  color: var(--ws-ink);
+}
+
+.workshop__role {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ws-ink-faint);
+}
+
+.workshop__speech {
+  margin-top: 10px;
+  min-height: 5.8em;
+  font-family: var(--f-narr);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.92;
+  color: var(--ws-ink);
+  animation: ws-speech-in 0.6s var(--ease-tension) both;
+}
+
+.workshop__taskarea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: clamp(8px, 1.6vh, 18px);
+}
+
+.workshop__start {
+  padding-top: 4px;
+}
+
+/* 亮场按钮 */
+.btn-line--ink {
+  padding: 15px 28px 15px 24px;
+  border-color: var(--ws-line-strong);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ws-ink);
+  font-size: 20px;
+}
+
+.btn-line--ink::after {
+  background: linear-gradient(90deg, transparent, var(--ws-accent), transparent);
+}
+
+.btn-line--ink .btn-line__glyph {
+  color: var(--ws-accent);
+}
+
+.btn-line--ink:hover {
+  border-color: var(--ws-gold);
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 0 0 1px rgba(150, 114, 47, 0.24),
+    0 0 30px -10px rgba(150, 114, 47, 0.55);
+}
+
+.btn-line--ink:active {
+  background: rgba(255, 255, 255, 0.46);
+}
+
+/* —— 页脚：进度与注记 —— */
+
+.workshop__foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--ws-line);
+}
+
+.workshop__steps {
+  display: flex;
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.workshop__steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  color: var(--ws-ink-faint);
+  transition: color var(--dur-state) linear;
+}
+
+.workshop__steps i {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--ws-line-strong);
+  background: transparent;
+  transition:
+    background-color var(--dur-state) linear,
+    border-color var(--dur-state) linear,
+    box-shadow var(--dur-state) linear;
+}
+
+.workshop__steps li.is-current {
+  color: var(--ws-ink);
+}
+
+.workshop__steps li.is-current i {
+  border-color: var(--ws-gold);
+  background: var(--ws-gold);
+  box-shadow: 0 0 0 3px rgba(150, 114, 47, 0.2);
+}
+
+.workshop__steps li.is-done {
+  color: var(--ws-ink-soft);
+}
+
+.workshop__steps li.is-done i {
+  border-color: var(--ws-accent);
+  background: var(--ws-accent);
+}
+
+/* ============ 任务一：分经纬 ============ */
+
+.task svg {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+  user-select: none;
+}
+
+.task__caption {
+  margin-top: 10px;
+  min-height: 3.3em;
+  font-family: var(--f-narr);
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ws-ink-soft);
+}
+
+.loom-line {
+  cursor: pointer;
+}
+
+.loom-line__hit {
+  stroke: transparent;
+  stroke-width: 24;
+  pointer-events: stroke;
+}
+
+.loom-line__ink {
+  pointer-events: none;
+  stroke-linecap: round;
+  transition:
+    stroke-width 0.2s var(--ease-tension),
+    stroke 0.2s linear;
+}
+
+.loom-line--warp .loom-line__ink {
+  stroke: var(--ws-warp);
+  stroke-width: 2.4;
+}
+
+.loom-line--weft .loom-line__ink {
+  stroke: var(--ws-weft);
+  stroke-width: 2.4;
+}
+
+.loom-line:hover .loom-line__ink {
+  stroke-width: 4.2;
+}
+
+.loom-line.is-picked .loom-line__ink {
+  stroke: var(--ws-gold);
+  stroke-width: 4.6;
+}
+
+.loom-line.is-shake {
+  animation: ws-shake 0.32s ease;
+}
+
+/* ============ 任务二：推一梭 ============ */
+
+.task-shuttle svg {
+  cursor: grab;
+  touch-action: none;
+}
+
+.task-shuttle svg.is-dragging {
+  cursor: grabbing;
+}
+
+.shuttle-warp {
+  stroke: var(--ws-warp);
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+
+.shuttle-target {
+  fill: rgba(255, 255, 255, 0.16);
+  stroke: var(--ws-line-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+
+.shuttle-filled-warp line {
+  stroke: rgba(60, 40, 16, 0.34);
+  stroke-width: 1.2;
+}
+
+.shuttle-slit {
+  stroke: var(--ws-ink);
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+
+.shuttle-track {
+  stroke: var(--ws-line-strong);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.shuttle-boat__body {
+  fill: #6d4428;
+  stroke: rgba(60, 34, 16, 0.5);
+  stroke-width: 0.8;
+}
+
+.shuttle-hint path {
+  fill: none;
+  stroke: var(--ws-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: ws-nudge 1.4s ease-in-out infinite;
+}
+
+/* ============ 任务三：答一问 ============ */
+
+.task-quiz__prompt {
+  font-size: 17px;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  color: var(--ws-ink);
+}
+
+.task-quiz__opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quiz-opt {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--ws-line);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ws-ink);
+  font-family: var(--f-narr);
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+  transition:
+    border-color 0.2s linear,
+    background-color 0.2s linear,
+    transform 0.2s var(--ease-tension);
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--ws-line-strong);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.quiz-opt:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.quiz-opt:disabled {
+  cursor: default;
+}
+
+.quiz-opt__idx {
+  flex: none;
+  font-family: var(--f-main);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--ws-ink-faint);
+}
+
+.quiz-opt.is-right {
+  border-color: var(--ws-gold);
+  background: rgba(200, 160, 86, 0.22);
+}
+
+.quiz-opt.is-right .quiz-opt__idx {
+  color: var(--ws-gold);
+}
+
+.quiz-opt.is-wrong {
+  border-color: var(--ws-accent);
+  background: rgba(189, 59, 42, 0.09);
+  animation: ws-shake 0.32s ease;
+}
+
+/* ============ 关键帧 ============ */
+
+@keyframes ws-speech-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ws-ribbon {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes ws-thread {
+  from {
+    transform: rotate(0.9deg);
+  }
+  to {
+    transform: rotate(-0.9deg);
+  }
+}
+
+@keyframes ws-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ws-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 0.45;
+  }
+}
+
+/* ============ 窄屏 ============ */
+
+@media (max-width: 1024px) {
+  .workshop {
+    overflow-y: auto;
+  }
+
+  .workshop__backdrop {
+    position: fixed;
+  }
+
+  .workshop__figure {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    height: min(44vh, 380px);
+    margin: 18px 0 0 var(--pad-x);
+  }
+
+  .workshop__panel {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: 16px var(--pad-x) 48px;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--ws-line);
+    border-left: 0;
+  }
+
+  .workshop__speech {
+    min-height: 0;
+  }
+
+  .warp-index--light {
+    display: none;
+  }
+}

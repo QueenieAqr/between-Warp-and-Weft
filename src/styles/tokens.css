@@ -1,0 +1,75 @@
+/* 《经纬之间》设计 token —— 与 docs/design-system.md 同步 */
+
+:root {
+  /* 色彩 */
+  --c-ink: #101d1b;
+  --c-ink-2: #0b1513;
+  --c-silk: #efe9db;
+  --c-silk-dim: rgba(239, 233, 219, 0.68);
+  --c-silk-faint: rgba(239, 233, 219, 0.46);
+  --c-dai: #2b4f4c;
+  --c-dai-deep: #1c3432;
+  --c-celadon: #6f9a8c;
+  --c-celadon-deep: #4e7a6e;
+  --c-gold: #c8a056;
+  --c-gold-light: #e8c98e;
+  --c-cinnabar: #bd3b2a;
+  --c-cinnabar-deep: #9b2e21;
+  --c-moon: #d5deda;
+
+  /* 亮场（新板块 · 素绢米白） */
+  --c-paper: #efe8d8;
+  --c-paper-2: #e7ddc9;
+  --c-paper-hi: #f7f2e6;
+  --c-ink-warm: #1b2522;
+  --c-ink-soft: rgba(27, 36, 33, 0.72);
+  --c-ink-faint: rgba(27, 36, 33, 0.56);
+  --c-ink-line: rgba(27, 36, 33, 0.16);
+  --c-bronze: #a57f35;
+  --c-bronze-soft: rgba(165, 127, 53, 0.42);
+
+  /* 顶部导航 */
+  --nav-h: 64px;
+  --z-nav: 80;
+
+  /* 字体 */
+  --f-main: "Huiwen Mincho", "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "STSong",
+    "SimSun", serif;
+  --f-bold: "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --f-narr: "LXGW WenKai", "Kaiti SC", "KaiTi", "STKaiti", serif;
+  --f-latin: "Cormorant Garamond", "Noto Serif SC Variable", Georgia, "Times New Roman", serif;
+
+  /* 字阶 */
+  --t-display: clamp(52px, min(8vw, 11.5vh), 120px);
+  --t-h1: clamp(34px, 4.6vw, 72px);
+  --t-h2: clamp(26px, 3vw, 44px);
+  --t-lead: clamp(20px, 1.8vw, 26px);
+  --t-body: 17px;
+  --t-small: 14px;
+  --t-note: 12.5px;
+
+  /* 间距（8px 基准） */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --s-9: 120px;
+  --s-10: 200px;
+  --pad-x: clamp(24px, 5.5vw, 88px);
+
+  /* 动效 */
+  --ease-tension: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-passage: cubic-bezier(0.65, 0, 0.2, 1);
+  --dur-micro: 180ms;
+  --dur-state: 480ms;
+  --dur-passage: 1100ms;
+
+  /* 层级 */
+  --z-scrim: 2;
+  --z-ui: 10;
+  --z-veil: 60;
+}

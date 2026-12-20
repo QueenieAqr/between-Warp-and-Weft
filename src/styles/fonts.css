@@ -1,0 +1,10 @@
+/* 汇文明朝体（Web 子集，由 tools/build_font_subset.py 生成）
+   授权：可免费用于印刷、显示、嵌入与转发，不可单独转卖字体文件。 */
+
+@font-face {
+  font-family: "Huiwen Mincho";
+  src: url("../assets/fonts/huiwen-mincho-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

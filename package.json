@@ -1,0 +1,23 @@
+{
+  "name": "between-warp-and-weft",
+  "private": true,
+  "version": "0.1.0",
+  "description": "《经纬之间》— 一场跨越千年的缂丝数字体验",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "lxgw-wenkai-webfont": "^1.7.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
