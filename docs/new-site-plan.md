@@ -490,7 +490,7 @@ tools/
 - 历史：由 4 节点改为 5 节点，并改为「半环 + 下方两栏内容」而非「环 + 右侧栏」；节点圆章为程序织出的时代团花（`engine/eraEmblem.js`）。
 - 地图：真实省界替代自绘示意轮廓；南海诸岛小图放在地图左下角。
 - 图片：`摹沈子蕃梨花双鸠`、`摹崔白三秋图` 作为宋期「延伸观看」（中性图注）；其余《寒食帖》《拟白石旧游图》《拟陈之佛寒月孤雁》《老子青牛》《和服腰带》已复制到 `public/images/history/` 但未强行归入某期（待用户指明后可就位）；錾金背花鸟菱花镜（非缂丝）未作缂丝作品使用。
-- 纪录片：原片 4K HEVC 10bit 814MB → 720p H.264 + AAC 128k 约 47.5MB（`public/media/jingwei-liunian.mp4`，时长 6:39，实测页面播放正常）；转码用的 `ffmpeg.exe` 放在 `.cache/ffmpeg2/`（未进 package.json）。
+- 纪录片：原片 4K HEVC 10bit 814MB → 720p H.264 + AAC 128k 约 64MB（66,950,141 字节）（`public/media/jingwei-liunian.mp4`，时长 6:39，实测页面播放正常）；转码用的 `ffmpeg.exe` 放在 `.cache/ffmpeg2/`（未进 package.json）。
 - 新增 `.btn-paper` 亮场按钮（素绢米白上用）；修复 `ZoomViewer` 平移 state 命名问题；`SiteShell` 保留工坊 `?scene=&period=&lesson=` 开发参数。
 - `CLAUDE.md` 在改版当天被 Word 占用（存在 `~$CLAUDE.md` 锁文件）无法写入，其内容同步已改记于 `docs/progress.md` 与 `docs/design-system.md §6.6`；关闭 Word 后可再同步。
 
