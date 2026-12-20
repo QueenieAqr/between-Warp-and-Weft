@@ -251,3 +251,12 @@ src/
 - **子路径实测**：`dist` 复制到 `.cache/gh-pages-test/between-warp-and-weft/` 以 `python -m http.server` 托管，Playwright 访问 `http://127.0.0.1:4199/between-warp-and-weft/`：标题、字体（Huiwen）、首页大图、赛博画廊真迹图、历史五期图（含元八仙图轴）、地图图片、纪录片视频（readyState 4 / 时长 400s / 播放中）、工坊门厅画布全部正常，无 404、无控制台错误。
 - **仓库准备**：`.gitignore` 追加排除 `reference/`、`当代缂丝发展资料包/`（含 815MB 4K 原片）、`claude/`、`新网页结构设计要求.md`、`~$*`；新增 `.gitattributes`、`README.md`、`.github/workflows/deploy.yml`（push main / 手动触发 → npm ci → build → configure-pages → upload-pages-artifact → deploy-pages）。敏感信息扫描（token/密钥/私钥/个人路径/邮箱）无命中。本地 `git init -b main`，首提交 `4f12257`：137 个文件约 83MB，最大单文件 `public/media/jingwei-liunian.mp4` 63.8MB（< GitHub 100MB 单文件上限）。
 - **阻塞项**：本机无 GitHub 登录凭据（`gh` 未安装、无 SSH 密钥、Git Credential Manager 未存 github.com 凭据、无 GITHUB_TOKEN），因此**尚未创建远程仓库、未推送、未启用 Pages**。需用户登录/授权后继续（见回复中的两种方式）。预计网址：`https://<GitHub 用户名>.github.io/<仓库名>/`。
+
+### GitHub Pages 部署结果（2026-12-20，已上线）
+
+- 仓库：`https://github.com/QueenieAqr/between-Warp-and-Weft`（用户已设为公开，经再次扫描：无 API Key / token / 私钥 / 邮箱 / 个人目录；仅 `CLAUDE.md` 与本文档含通用路径 `C:\Program Files\nodejs`）。
+- 已推送 `main`（本地提交 `4f12257`、`0ef36dc`），Pages 以 **GitHub Actions** 方式启用（`build_type: workflow`，强制 HTTPS），Actions 工作流 `Deploy to GitHub Pages` 运行成功（build + deploy 全绿）。
+- **线上网址：https://queenieaqr.github.io/between-Warp-and-Weft/**
+- 线上验证（Playwright，2026-12-20）：首访显示开场动画、跳过进入 01 认识缂丝；字体（汇文明朝体）、首页《莲塘乳鸭图》、赛博画廊真迹图（长短戗）、千年织造元代《缂丝八仙图轴》、当代地图点位图、纪录片视频（readyState 4，时长 400s，可播放）、配乐音频（169s 起播）、时空工坊门厅画布与「入坊」按钮全部正常；**无 404、无控制台错误**。国内网络首次冷加载懒加载分包与字体较慢（约 10 秒），之后切换板块正常。
+- 更新方式：本地改动后 `git add -A && git commit -m "说明" && git push`，Actions 自动构建部署（约 1–2 分钟）；或在仓库 Actions 页手动 Run workflow。
+- 注意：`public/media/jingwei-liunian.mp4` 约 64MB，超过 GitHub 50MB 推荐值（未超过 100MB 硬限制），推送时会有 warning，不影响部署。
