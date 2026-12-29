@@ -36,7 +36,7 @@ docs/
   assets-needed.md      素材清单、授权与标注状态
 kesi-craft/             缂丝专业知识库（只读，故宫专题底本）——写任何文化文案前必读
 reference/              用户提供的参考图（只读）；`缂丝历史/` 经用户确认已复制到 `public/images/history/` 上站并注明藏地，其余仍只作设计参考
-public/                 静态资源：images/history（20）· images/today（14）· media/film-cover.jpg · media/jingwei-liunian.mp4（720p 网页版）· music/
+public/                 静态资源：images/history（20）· images/today（14）· media/film-cover.jpg · media/jingwei-liunian.mp4（正片 720p 网页版）· media/jingwei-liunian-trailer.mp4（1:29 预告版）· music/
 src/
   main.jsx  App.jsx     顶层：intro | site 外壳（开场动画 → 顶部导航 + 四 Tab；右下角 MusicDock）
   styles/               tokens.css（含素绢米白亮场 token、--nav-h）· base.css · fonts.css
@@ -80,7 +80,7 @@ src/
 - `reference/` 内为参考图（含小红书截图，版权归原作者）。除 `reference/缂丝历史/` 经用户明确确认可复制到 `public/images/history/` 上站（界面注明名称/年代/收藏机构，原始版权归各收藏机构）外，其余仍只作设计参考、不直接上站；`reference/团扇.png`、`reference/截图.webp` 仅作设计参考。
 - 当代点位图（资料包 `图片资源/`）已复制到 `public/images/today/`，逐图注明图注、图源与原文链接；版权归原作者/媒体/机构，公开正式发布前需复核授权。
 - 对外文案不出现「知识库」「kesi-craft」「*.md」等内部资料表述；出处写「故宫博物院『一寸缂丝一寸金』专题」「当代缂丝发展资料包」等公开名称。
-- 地图底图：`src/data/chinaGeo.js`（阿里云 DataV GeoAtlas 省级边界简化投影），页面与「关于本展」注明仅供展览示意、正式发布以标准地图服务（含审图号）为准。
+- 地图底图：`src/data/chinaGeo.js`（国家地理信息公共服务平台（天地图）「行政区划可视化」省级数据，审图号 GS（2024）0650号，数据更新 2026-10；`tools/build_china_geo.py` 生成；34 个省级面 + 8 组境界线含南海诸岛与十段线）与 `src/data/mapSource.js`（审图号/出处常量）。图面右下角、图注、「资料说明与边界」与「关于本展」均标注审图号；点位与文字为叠加标注，仅供展览示意，公开正式发布前须按《地图管理条例》送审。
 - 上站素材需登记在 `docs/assets-needed.md`：来源、授权状态、是否 AI 生成。
 - 真实缂丝照片槽位：`public/images/real/`，未获授权前不放图，界面只做原理示意。
 - 配乐：`public/music/lotus-pond.mp3`（Otomusu《蓮池に舟を浮かべて》，免费商用、可加工、署名任意；条款要点见 `docs/assets-needed.md`）。不得把配乐文件另行再分发；开关与淡入逻辑在 `src/components/system/MusicDock.jsx`。
@@ -99,7 +99,14 @@ src/
 
 - [x] 收尾：全站配乐（Otomusu《蓮池に舟を浮かべて》，`MusicDock`）+ 进度存档 `docs/progress.md`
 - [x] 2026-12-20 作品精修：丝织引擎立体打光（`silkTexture.js` 明暗浮雕/主光/柔光带/暗角）；纹样改工笔花鸟矢量画稿（`engine/patternArt.js` + `data/motifArt.js` + `data/fanArt.js`；折枝重画为梨花栖禽）；团扇参照 `reference/团扇.png` 重画「莲塘游鲤」（240×240）；DIY 升 240×285 丝线；作品卡去除织片四周绿框（织片直落米白卡面）
+- [x] 2026-12-29 首页预告 + 出处标注 + 标准地图 + 手机适配：新增 `public/media/jingwei-liunian-trailer.mp4`（1:29 预告版，无损封装）与首页纪录片预告入口（首屏「纪录片预告 · 1:29」深墨按钮 + 首屏下方玄黛影院带 `.dw-film`，`CineModal` 影院层与「当代新生」共用）；全站图片/资料补「原始出处」标注（首页大图、17 技法真迹配图、历史每幅作品图与放大层、当代点位图、地图审图号、纪录片、关于本展分项）；地图底图改用带审图号的天地图 GS（2024）0650号官方数据并重绘（含境界线/十段线与南海诸岛小图）；手机端（≤760px）适配：顶栏两行（`--nav-h: 98px`）、44px+ 触控目标、认识缂丝对比表改纵向分组卡、赛博画廊/千年织造/当代新生/工坊/工作台/作品卡/浮层逐屏重排、`body:has(浮层)` 隐藏配乐开关。`npm run build` 通过；桌面回归脚本全部通过；390/360 宽手机自检通过。
 - [x] 2026-12-20 新站结构改版：品牌开场动画五幕 → 顶部固定导航 + 四 Tab：01 认识缂丝（是什么 + 赛博画廊 17 技法 + 复用两旧课的原理台）／02 千年织造（五期 唐·宋·元·明·清；上方知识面板 + 下方 3D 透视环形时间轴）／03 当代新生（14 点位地图 + 纪录片《经纬流年》720p + 未来展望）／04 时空工坊（旧流程原样保留，旧入口成为门厅）；滚动浮现（`Reveal`）；第二轮反馈：顶栏金线指示器改相对 tabs 测量、取消故宫专题统计一节、探索织造原理改小图标条目、减少「卡片+横线+渐变」改编辑式排版、纪录片注释去除、对外文案去掉「知识库」字样、补入元《缂丝八仙图轴》图
+
+核心文件补充（2026-12-29）：
+- `src/components/site/CineModal.jsx` + `cine.css`（影院层，正片/预告片共用，派发 `jw:media` 压下配乐、ESC 关闭、聚焦管理）
+- `src/components/discover/HomeFilm`（`DiscoverScene.jsx` 内）与 `discover.css` `.dw-film*`；`data/documentary.js` 新增 `trailerSrc / trailerDuration / videoDuration / source`
+- `src/data/mapSource.js`、`tools/build_china_geo.py`、`data/chinaGeo.js` 重生成（`CHINA_PROVINCES` + `CHINA_BOUNDARY_LINES`）
+- 各模块 CSS 末尾追加 `@media (max-width: 760px)` 手机端规则；`tokens.css` 手机端 `--nav-h: 98px`；`index.html` viewport 加 `viewport-fit=cover`
 
 核心文件补充（新站结构）：
 - `scenes/IntroScene.jsx`、`DiscoverScene.jsx`、`HistoryScene.jsx`、`TodayScene.jsx`；`components/site/{TopNav,SiteShell,AboutDialog,Reveal}.jsx`；`components/discover/{PrincipleLab,TechniqueGallery,ZoomViewer}.jsx`；`components/workshop/WorkshopFlow.jsx`

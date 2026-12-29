@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { asset } from '../engine/asset.js'
 import Reveal from '../components/site/Reveal.jsx'
+import CineModal from '../components/site/CineModal.jsx'
 import ShuttleGlyph from '../components/system/ShuttleGlyph.jsx'
-import { CHINA_PROVINCES } from '../data/chinaGeo.js'
+import { CHINA_BOUNDARY_LINES, CHINA_PROVINCES } from '../data/chinaGeo.js'
+import { MAP_REVIEW_NUMBER, MAP_SOURCE } from '../data/mapSource.js'
 import { CONTEMPORARY_SITES, SITE_META, SITE_TYPES, TYPE_TO_ID } from '../data/contemporarySites.js'
 import { DOCUMENTARY } from '../data/documentary.js'
 import '../components/today/today.css'
@@ -104,85 +106,106 @@ function MapSection() {
       </Reveal>
 
       <div className="map__layout">
-        <Reveal className="map__stage" delay={60}>
-          <svg className="map__svg" viewBox="0 0 625 375" role="img" aria-label="当代缂丝实践点位示意地图（中国）">
-            <defs>
-              <radialGradient id="map-bg" cx="0.45" cy="0.38" r="0.75">
-                <stop offset="0" stopColor="#faf5e9" />
-                <stop offset="0.6" stopColor="#f1e9d7" />
-                <stop offset="1" stopColor="#e6dcc6" />
-              </radialGradient>
-            </defs>
-            <rect x="0" y="0" width="625" height="375" fill="url(#map-bg)" />
-            <g className="map__land">
-              {CHINA_PROVINCES.map((p) =>
-                p.adcode === '100000_JD' ? null : <path key={p.adcode} d={p.d} fill={p.adcode === '710000' ? '#e7dcc5' : '#ece3cf'} stroke="rgba(27,36,33,0.24)" strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-              )}
-            </g>
+        <Reveal className="map__map" delay={60}>
+          <div className="map__stage">
+            <svg className="map__svg" viewBox="0 0 625 375" role="img" aria-label="当代缂丝实践点位示意地图（中国），底图审图号 GS（2024）0650号">
+              <defs>
+                <radialGradient id="map-bg" cx="0.45" cy="0.38" r="0.75">
+                  <stop offset="0" stopColor="#faf5e9" />
+                  <stop offset="0.6" stopColor="#f1e9d7" />
+                  <stop offset="1" stopColor="#e6dcc6" />
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="625" height="375" fill="url(#map-bg)" />
+              <g className="map__land">
+                {CHINA_PROVINCES.map((p) => (
+                  <path
+                    key={p.gb}
+                    d={p.d}
+                    fillRule="evenodd"
+                    fill={p.adcode === '710000' ? '#e7dcc5' : '#ece3cf'}
+                    stroke="rgba(27,36,33,0.24)"
+                    strokeWidth="0.7"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                ))}
+                {CHINA_BOUNDARY_LINES.map((l) => (
+                  <path key={l.gb} d={l.d} fill="none" stroke="rgba(27,36,33,0.56)" strokeWidth="0.75" vectorEffect="non-scaling-stroke" />
+                ))}
+              </g>
 
-            {CITIES.map((c) => {
-              const st = MARKER_STYLE[c.city] || { off: [0, 0], label: 'middle', lx: 0, ly: -12 }
-              const tx = px(c.coords[0])
-              const ty = py(c.coords[1])
-              const mx = tx + st.off[0]
-              const my = ty + st.off[1]
-              const dim = typeFilter !== 'all' && !c.sites.some((s) => TYPE_TO_ID[s.type] === typeFilter)
-              const isActive = activeSite.city === c.city
-              const isCluster = c.sites.length > 1
-              const color = isCluster ? '#1b2522' : TYPE_MAP[TYPE_TO_ID[c.sites[0].type]].color
-              const label = isCluster ? `${c.city} · ${c.sites.length}` : c.city
-              return (
-                <g
-                  key={c.city}
-                  className={`map__site${isActive ? ' is-active' : ''}${dim ? ' is-dim' : ''}`}
-                  transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)})`}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${c.city}：${c.sites.length} 处点位`}
-                  onClick={() => pickCity(c.city)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      pickCity(c.city)
-                    }
-                  }}
-                >
-                  {st.off[0] !== 0 || st.off[1] !== 0 ? (
-                    <line x1={-st.off[0]} y1={-st.off[1]} x2="0" y2="0" stroke="rgba(27,36,33,0.4)" strokeWidth="0.7" strokeDasharray="1.5 1.5" />
-                  ) : null}
-                  <circle className="map__pulse" r={isCluster ? 12 : 10} fill="none" stroke={color} strokeWidth="0.8" />
-                  <circle r={isCluster ? 7.4 : 5.8} fill={color} stroke="#f7f2e6" strokeWidth="1.4" />
-                  {isCluster && (
-                    <text y="2.6" textAnchor="middle" fontSize="7.5" fill="#f7f2e6" fontFamily="Cormorant Garamond, serif" fontWeight="600">
-                      {c.sites.length}
+              {CITIES.map((c) => {
+                const st = MARKER_STYLE[c.city] || { off: [0, 0], label: 'middle', lx: 0, ly: -12 }
+                const tx = px(c.coords[0])
+                const ty = py(c.coords[1])
+                const mx = tx + st.off[0]
+                const my = ty + st.off[1]
+                const dim = typeFilter !== 'all' && !c.sites.some((s) => TYPE_TO_ID[s.type] === typeFilter)
+                const isActive = activeSite.city === c.city
+                const isCluster = c.sites.length > 1
+                const color = isCluster ? '#1b2522' : TYPE_MAP[TYPE_TO_ID[c.sites[0].type]].color
+                const label = isCluster ? `${c.city} · ${c.sites.length}` : c.city
+                return (
+                  <g
+                    key={c.city}
+                    className={`map__site${isActive ? ' is-active' : ''}${dim ? ' is-dim' : ''}`}
+                    transform={`translate(${mx.toFixed(1)} ${my.toFixed(1)})`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${c.city}：${c.sites.length} 处点位`}
+                    onClick={() => pickCity(c.city)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        pickCity(c.city)
+                      }
+                    }}
+                  >
+                    {/* 扩大触控热区（透明），方便在手机上点选 */}
+                    <circle className="map__hit" r="15" fill="transparent" />
+                    {st.off[0] !== 0 || st.off[1] !== 0 ? (
+                      <line x1={-st.off[0]} y1={-st.off[1]} x2="0" y2="0" stroke="rgba(27,36,33,0.4)" strokeWidth="0.7" strokeDasharray="1.5 1.5" />
+                    ) : null}
+                    <circle className="map__pulse" r={isCluster ? 12 : 10} fill="none" stroke={color} strokeWidth="0.8" />
+                    <circle className="map__dot" r={isCluster ? 7.4 : 5.8} fill={color} stroke="#f7f2e6" strokeWidth="1.4" />
+                    {isCluster && (
+                      <text className="map__count" y="2.6" textAnchor="middle" fontSize="7.5" fill="#f7f2e6" fontFamily="Cormorant Garamond, serif" fontWeight="600">
+                        {c.sites.length}
+                      </text>
+                    )}
+                    <text className="map__label" x={st.lx} y={st.ly} textAnchor={st.label} fontSize="9.6" fill="rgba(27,36,33,0.86)" fontFamily="'Huiwen Mincho', 'Noto Serif SC', serif" letterSpacing="1">
+                      {label}
                     </text>
-                  )}
-                  <text x={st.lx} y={st.ly} textAnchor={st.label} fontSize="9.6" fill="rgba(27,36,33,0.86)" fontFamily="'Huiwen Mincho', 'Noto Serif SC', serif" letterSpacing="1">
-                    {label}
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
-
-          {/* 南海诸岛小图 */}
-          <div className="map__inset" aria-hidden="true">
-            <svg viewBox="326 300 190 226">
-              <rect x="326" y="300" width="190" height="226" fill="#f4eddd" stroke="rgba(27,36,33,0.3)" strokeWidth="1" />
-              {CHINA_PROVINCES.map((p) =>
-                p.adcode === '100000_JD' ? (
-                  <path key={p.adcode} d={p.d} fill="#1b2522" />
-                ) : (
-                  <path key={p.adcode} d={p.d} fill="#e7dcc5" stroke="rgba(27,36,33,0.26)" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
+                  </g>
                 )
-              )}
-              <text x="336" y="518" fontSize="9" fill="rgba(27,36,33,0.66)" fontFamily="'Huiwen Mincho', serif" letterSpacing="1.4">
-                南海诸岛
-              </text>
+              })}
             </svg>
+
+            {/* 南海诸岛小图 */}
+            <div className="map__inset" aria-hidden="true">
+              <svg viewBox="326 300 190 226">
+                <rect x="326" y="300" width="190" height="226" fill="#f4eddd" stroke="rgba(27,36,33,0.3)" strokeWidth="1" />
+                {CHINA_PROVINCES.map((p) => (
+                  <path key={p.gb} d={p.d} fillRule="evenodd" fill="#e7dcc5" stroke="rgba(27,36,33,0.26)" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
+                ))}
+                {CHINA_BOUNDARY_LINES.map((l) => (
+                  <path key={l.gb} d={l.d} fill="none" stroke="#1b2522" strokeWidth="0.9" vectorEffect="non-scaling-stroke" />
+                ))}
+                <text x="336" y="518" fontSize="9" fill="rgba(27,36,33,0.66)" fontFamily="'Huiwen Mincho', serif" letterSpacing="1.4">
+                  南海诸岛
+                </text>
+              </svg>
+            </div>
+
+            <span className="map__approval">审图号：{MAP_REVIEW_NUMBER}</span>
           </div>
 
-          <p className="map__note">底图：据公开行政区划边界数据简化绘制，仅供展览示意（非标准地图）；正式发布以标准地图服务为准。</p>
+          <p className="map__note">
+            底图：{MAP_SOURCE.name}省级数据（审图号：{MAP_REVIEW_NUMBER}，数据更新 {MAP_SOURCE.updated}），仅作投影绘制；点位与文字为叠加标注，仅供展览示意，公开正式发布前须按《地图管理条例》送审。
+            <a href={MAP_SOURCE.url} target="_blank" rel="noreferrer">
+              数据来源 ↗
+            </a>
+          </p>
         </Reveal>
 
         <Reveal as="aside" className="map__detail" aria-live="polite" delay={170}>
@@ -224,7 +247,7 @@ function MapSection() {
             <figcaption>
               <span>{activeSite.imageCaption}</span>
               <a href={activeSite.imageUrl} target="_blank" rel="noreferrer">
-                图源：{activeSite.imageCredit} · 原文 ↗
+                原始出处：{activeSite.imageCredit} · 原文 ↗
               </a>
             </figcaption>
           </figure>
@@ -295,58 +318,18 @@ function MapSection() {
 
 /* ============ ② 纪录片《经纬流年》 ============ */
 
-function fmtTime(sec) {
-  if (!sec || !isFinite(sec)) return ''
-  const m = Math.floor(sec / 60)
-  const s = Math.round(sec % 60)
-  return `${m}:${String(s).padStart(2, '0')}`
-}
-
-function FilmSection() {
+function FilmSection({ onPlayTrailer }) {
   const [open, setOpen] = useState(false)
-  const [duration, setDuration] = useState('')
-  const [err, setErr] = useState(false)
-  const videoRef = useRef(null)
-  const closeRef = useRef(null)
-
   const close = useCallback(() => setOpen(false), [])
-
-  useEffect(() => {
-    if (!open) return undefined
-    const prev = document.activeElement
-    closeRef.current?.focus()
-    try {
-      window.dispatchEvent(new CustomEvent('jw:media', { detail: { playing: true } }))
-    } catch {
-      /* 忽略 */
-    }
-    const onKey = (e) => {
-      if (e.key === 'Escape') close()
-    }
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-      try {
-        window.dispatchEvent(new CustomEvent('jw:media', { detail: { playing: false } }))
-      } catch {
-        /* 忽略 */
-      }
-      const v = videoRef.current
-      if (v) v.pause()
-      if (prev && prev.focus) prev.focus()
-    }
-  }, [open, close])
 
   return (
     <section className="film" aria-labelledby="film-title">
       <Reveal className="film__poster">
         <img src={asset(DOCUMENTARY.cover)} alt="纪录片《经纬流年》封面：织机上的经线与木梭" draggable={false} />
         <div className="film__shade" aria-hidden="true" />
-        <button type="button" className="film__play" onClick={() => setOpen(true)} aria-label="播放纪录片《经纬流年》">
+        <button type="button" className="film__play" onClick={() => setOpen(true)} aria-label="播放纪录片《经纬流年》正片">
           <i aria-hidden="true" />
-          <span>播放影片{duration ? ` · ${duration}` : ''}</span>
+          <span>播放影片 · {DOCUMENTARY.videoDuration}</span>
         </button>
         <p className="film__posterNote">纪录片 · {DOCUMENTARY.credit}</p>
       </Reveal>
@@ -361,10 +344,16 @@ function FilmSection() {
         <p className="film__tagline">{DOCUMENTARY.tagline}</p>
         <p className="film__intro">{DOCUMENTARY.intro}</p>
 
-        <button type="button" className="btn-line film__btn" onClick={() => setOpen(true)}>
-          <i className="film__tri" aria-hidden="true" />
-          <span>播放影片{duration ? ` · ${duration}` : ''}</span>
-        </button>
+        <div className="film__actions">
+          <button type="button" className="btn-line film__btn" onClick={() => setOpen(true)}>
+            <i className="film__tri" aria-hidden="true" />
+            <span>播放正片 · {DOCUMENTARY.videoDuration}</span>
+          </button>
+          <button type="button" className="film__trailerBtn" onClick={onPlayTrailer}>
+            <i className="film__tri" aria-hidden="true" />
+            <span>先看预告片 · {DOCUMENTARY.trailerDuration}</span>
+          </button>
+        </div>
 
         <div className="film__people">
           <h3>受访人物</h3>
@@ -378,39 +367,18 @@ function FilmSection() {
             ))}
           </ul>
         </div>
+        <p className="film__source">出处：{DOCUMENTARY.source}</p>
       </Reveal>
 
       {open && (
-        <div className="cine" role="dialog" aria-modal="true" aria-labelledby="cine-title">
-          <header className="cine__bar">
-            <div>
-              <b id="cine-title">纪录片《{DOCUMENTARY.title}》</b>
-              <span>
-                {DOCUMENTARY.credit}
-                {duration ? ` · ${duration}` : ''}
-              </span>
-            </div>
-            <button ref={closeRef} type="button" className="cine__close" onClick={close}>
-              关闭
-            </button>
-          </header>
-          <div className="cine__stage">
-            {err ? (
-              <p className="cine__err">视频文件尚未就位：请将成片放到 public/media/jingwei-liunian.mp4。</p>
-            ) : (
-              <video
-                ref={videoRef}
-                src={asset(DOCUMENTARY.videoSrc)}
-                poster={asset(DOCUMENTARY.cover)}
-                controls
-                autoPlay
-                playsInline
-                onLoadedMetadata={(e) => setDuration(fmtTime(e.currentTarget.duration))}
-                onError={() => setErr(true)}
-              />
-            )}
-          </div>
-        </div>
+        <CineModal
+          src={asset(DOCUMENTARY.videoSrc)}
+          poster={asset(DOCUMENTARY.cover)}
+          title={`纪录片《${DOCUMENTARY.title}》`}
+          credit={DOCUMENTARY.credit}
+          errText="视频文件尚未就位：请将成片放到 public/media/jingwei-liunian.mp4。"
+          onClose={close}
+        />
       )}
     </section>
   )
@@ -452,11 +420,24 @@ function FutureSection({ onGoWorkshop }) {
 
 // 板块 03 · 当代新生：发展地图 → 纪录片 → 未来展望
 export default function TodayScene({ onGoWorkshop }) {
+  const [trailer, setTrailer] = useState(false)
+  const closeTrailer = useCallback(() => setTrailer(false), [])
+
   return (
     <div className="today">
       <MapSection />
-      <FilmSection />
+      <FilmSection onPlayTrailer={() => setTrailer(true)} />
       <FutureSection onGoWorkshop={onGoWorkshop} />
+      {trailer && (
+        <CineModal
+          src={asset(DOCUMENTARY.trailerSrc)}
+          poster={asset(DOCUMENTARY.cover)}
+          title={`纪录片《${DOCUMENTARY.title}》· 预告片`}
+          credit={DOCUMENTARY.credit}
+          note={DOCUMENTARY.source}
+          onClose={closeTrailer}
+        />
+      )}
     </div>
   )
 }

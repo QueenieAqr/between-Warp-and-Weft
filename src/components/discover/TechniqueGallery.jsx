@@ -33,6 +33,14 @@ export default function TechniqueGallery({ onOpenPrinciple }) {
   const [rot, setRot] = useState(0)
   const [family, setFamily] = useState(null)
   const [viewer, setViewer] = useState(null)
+  const openFigure = (img) => {
+    setViewer({
+      src: asset(img.src),
+      title: img.caption,
+      meta: img.kind === 'real' ? '真实作品图 · 图片仅供展览展示' : '参照图',
+      credit: img.credit,
+    })
+  }
   const rotRef = useRef(0)
   const targetRef = useRef(0)
   const rafRef = useRef(0)
@@ -257,7 +265,7 @@ export default function TechniqueGallery({ onOpenPrinciple }) {
               <button
                 type="button"
                 className="tg__imgBtn"
-                onClick={() => setViewer({ src: imgSrc, title: t.image.caption, meta: t.image.kind === 'real' ? '真实作品图' : '参照图', credit: t.image.credit })}
+                onClick={() => openFigure(t.image)}
                 aria-label="放大查看图片与织物质感"
               >
                 <img src={imgSrc} alt={t.image.caption} draggable={false} />
@@ -267,7 +275,17 @@ export default function TechniqueGallery({ onOpenPrinciple }) {
                 {t.image.kind === 'related' && <em>参照图 · </em>}
                 {t.image.caption}
               </p>
-              <p className="tg__credit">{t.image.credit}</p>
+              <p className="tg__credit">
+                {t.image.credit}
+                {t.image.url && (
+                  <>
+                    {' · '}
+                    <a href={t.image.url} target="_blank" rel="noreferrer">
+                      原文 ↗
+                    </a>
+                  </>
+                )}
+              </p>
             </>
           ) : (
             <>
@@ -304,7 +322,13 @@ export default function TechniqueGallery({ onOpenPrinciple }) {
           </button>
         )}
 
-        <p className="tg__source">技法释义据故宫博物院「一寸缂丝一寸金」专题；辨识要点为据词条与图版归纳的可观察特征。</p>
+        <p className="tg__source">
+          资料出处：技法释义据
+          <a href="https://www.dpm.org.cn/topic/onegold.html" target="_blank" rel="noreferrer">
+            故宫博物院「一寸缂丝一寸金」专题
+          </a>
+          ，辨识要点为据词条与图版归纳的可观察特征；真迹配图据项目所提供参考图，原始版权归各收藏机构所有，当代参照图见上方图源链接。其余未配图的技法均为本项目程序生成的原理示意，非文物照片。
+        </p>
       </aside>
 
       {/* 技法谱系索引 */}

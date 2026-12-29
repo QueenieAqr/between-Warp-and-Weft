@@ -2,15 +2,19 @@ import { useCallback, useState } from 'react'
 import PrincipleLab from '../components/discover/PrincipleLab.jsx'
 import TechniqueGallery from '../components/discover/TechniqueGallery.jsx'
 import ZoomViewer from '../components/discover/ZoomViewer.jsx'
+import CineModal from '../components/site/CineModal.jsx'
 import { asset } from '../engine/asset.js'
 import Reveal from '../components/site/Reveal.jsx'
 import ShuttleGlyph from '../components/system/ShuttleGlyph.jsx'
+import { DOCUMENTARY } from '../data/documentary.js'
 import {
   COMPARE_AXES,
   CRAFT_COMPARE,
   DISCOVER_FACTS,
   DISCOVER_HERO,
+  DPM_TOPIC,
   HERITAGE_NOTE,
+  PACKAGE_SOURCE,
   VALUE_REASONS,
 } from '../data/discover.js'
 import '../components/discover/discover.css'
@@ -93,8 +97,53 @@ function FanIcon() {
   )
 }
 
+// 首页纪录片入口：醒目的一条玄黛影院带 + 首屏按钮，播放 1:29 预告版《经纬流年》
+function HomeFilm({ onPlay }) {
+  return (
+    <Reveal as="section" className="dw-film" aria-labelledby="dw-film-title">
+      <div className="dw-film__poster">
+        <img src={asset(DOCUMENTARY.cover)} alt="纪录片《经纬流年》封面：织机上的经线与木梭" draggable={false} />
+        <div className="dw-film__shade" aria-hidden="true" />
+        <button
+          type="button"
+          className="dw-film__playBig"
+          onClick={onPlay}
+          aria-label={`播放纪录片《${DOCUMENTARY.title}》预告片，时长 ${DOCUMENTARY.trailerDuration}`}
+        >
+          <i className="dw-film__playIcon" aria-hidden="true" />
+          <span>
+            <b>播放预告片</b>
+            <em>{DOCUMENTARY.trailerDuration} · 先睹为快</em>
+          </span>
+        </button>
+      </div>
+      <div className="dw-film__body">
+        <p className="dw-film__kicker">
+          纪录片 · 预告 <i lang="en">DOCUMENTARY TRAILER</i>
+        </p>
+        <h2 className="dw-film__title" id="dw-film-title">
+          {DOCUMENTARY.title}
+        </h2>
+        <p className="dw-film__tagline">{DOCUMENTARY.tagline}</p>
+        <p className="dw-film__intro">{DOCUMENTARY.intro}</p>
+        <div className="dw-film__actions">
+          <button type="button" className="dw-film__cta" onClick={onPlay}>
+            <i className="dw-film__tri" aria-hidden="true" />
+            <span>播放预告片 · {DOCUMENTARY.trailerDuration}</span>
+          </button>
+          <span className="dw-film__meta">正片 {DOCUMENTARY.videoDuration} · 可在「当代新生」观看全片</span>
+        </div>
+        <p className="dw-film__source">出处：{DOCUMENTARY.source}</p>
+      </div>
+    </Reveal>
+  )
+}
+
 function WhatIsKesi({ onOpenPrinciple, onGoGallery }) {
   const [viewer, setViewer] = useState(null)
+  const [trailer, setTrailer] = useState(false)
+  const openTrailer = useCallback(() => setTrailer(true), [])
+  const closeTrailer = useCallback(() => setTrailer(false), [])
 
   return (
     <div className="disc-what">
@@ -114,6 +163,10 @@ function WhatIsKesi({ onOpenPrinciple, onGoGallery }) {
             <button type="button" className="btn-paper btn-paper--ghost" onClick={onGoGallery}>
               <span>去看十七类技法</span>
             </button>
+            <button type="button" className="btn-paper btn-paper--film" onClick={openTrailer}>
+              <i className="dw-hero__play" aria-hidden="true" />
+              <span>纪录片预告 · {DOCUMENTARY.trailerDuration}</span>
+            </button>
           </div>
           <p className="dw-hero__mini">通经回纬 · 至迟 7 世纪 · 只露纬丝不露经丝</p>
         </Reveal>
@@ -121,7 +174,14 @@ function WhatIsKesi({ onOpenPrinciple, onGoGallery }) {
           <button
             type="button"
             className="dw-hero__img"
-            onClick={() => setViewer({ src: asset(DISCOVER_HERO.heroImage), ...DISCOVER_HERO.heroCaption })}
+            onClick={() =>
+              setViewer({
+                src: asset(DISCOVER_HERO.heroImage),
+                title: DISCOVER_HERO.heroCaption.title,
+                meta: DISCOVER_HERO.heroCaption.meta,
+                credit: DISCOVER_HERO.heroCaption.source,
+              })
+            }
             aria-label="放大查看《莲塘乳鸭图》"
           >
             <img src={asset(DISCOVER_HERO.heroImage)} alt={`${DISCOVER_HERO.heroCaption.title}，${DISCOVER_HERO.heroCaption.meta}`} draggable={false} />
@@ -134,6 +194,9 @@ function WhatIsKesi({ onOpenPrinciple, onGoGallery }) {
           </figcaption>
         </Reveal>
       </section>
+
+      {/* —— 纪录片《经纬流年》预告入口 —— */}
+      <HomeFilm onPlay={openTrailer} />
 
       {/* —— 四则 —— */}
       <section className="dw-facts">
@@ -203,7 +266,37 @@ function WhatIsKesi({ onOpenPrinciple, onGoGallery }) {
             </Reveal>
           ))}
         </div>
-        <p className="dw-src">依据：故宫博物院「一寸缂丝一寸金」专题（术语与技法）。缂丝不是在所有色界都留缝：水路指花与地交接处的明显缝隙，长垂直接缝以搭梭加固。</p>
+        {/* 手机端：把四列对比表改为按工艺纵向分组，便于阅读 */}
+        <div className="dw-compare__cards">
+          {CRAFT_COMPARE.map((c) => (
+            <article key={c.id} className={`dw-cc${c.id === 'kesi' ? ' is-kesi' : ''}`}>
+              <header>
+                <span className="dw-table__glyph" aria-hidden="true">
+                  <WeaveGlyph type={c.id} />
+                </span>
+                <div>
+                  <b>{c.name}</b>
+                  <i lang="en">{c.en}</i>
+                </div>
+              </header>
+              <dl>
+                {COMPARE_AXES.map((ax) => (
+                  <div key={ax.key}>
+                    <dt>{ax.label}</dt>
+                    <dd>{c.rows[ax.key]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+        <p className="dw-src">
+          依据：
+          <a href={DPM_TOPIC.url} target="_blank" rel="noreferrer">
+            {DPM_TOPIC.name}
+          </a>
+          （术语与技法）。缂丝不是在所有色界都留缝：水路指花与地交接处的明显缝隙，长垂直接缝以搭梭加固。
+        </p>
       </section>
 
       {/* —— 探索织造原理 —— */}
@@ -251,10 +344,20 @@ function WhatIsKesi({ onOpenPrinciple, onGoGallery }) {
             <li key={it}>{it}</li>
           ))}
         </ul>
-        <p className="dw-src">出处：{HERITAGE_NOTE.source}</p>
+        <p className="dw-src">出处：{PACKAGE_SOURCE}</p>
       </Reveal>
 
       {viewer && <ZoomViewer {...viewer} onClose={() => setViewer(null)} />}
+      {trailer && (
+        <CineModal
+          src={asset(DOCUMENTARY.trailerSrc)}
+          poster={asset(DOCUMENTARY.cover)}
+          title={`纪录片《${DOCUMENTARY.title}》· 预告片`}
+          credit={DOCUMENTARY.credit}
+          note={DOCUMENTARY.source}
+          onClose={closeTrailer}
+        />
+      )}
     </div>
   )
 }

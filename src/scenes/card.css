@@ -385,3 +385,64 @@
     display: none;
   }
 }
+
+/* ============ 手机端（≤ 760px）============ */
+
+@media (max-width: 760px) {
+  .card-scene__body {
+    padding: 14px 16px 48px;
+    gap: 18px;
+  }
+  .card-side__title {
+    font-size: 32px;
+  }
+  .card-side__lead {
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+  .card-field__input {
+    min-height: 48px;
+    font-size: 17px;
+  }
+  .card-poem__swap {
+    min-height: 44px;
+    padding: 10px 4px;
+    font-size: 13px;
+  }
+  .card-voice {
+    padding: 12px 12px 12px 8px;
+  }
+  .card-voice__text {
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+  .card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .card-actions .btn-line {
+    width: 100%;
+    justify-content: center;
+  }
+  .card-side__links {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .card-actions {
+    width: 100%;
+  }
+  .card-side__links {
+    width: 100%;
+  }
+}

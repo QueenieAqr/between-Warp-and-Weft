@@ -2,6 +2,9 @@
 // 内容依 kesi-craft/references/history.md（历代缂丝鉴识）、masterpieces.md、masters.md；
 // 作品图注沿用所提供参考图的名称与藏地；年代/尺寸只写知识库或图注中已有的数字。
 
+export const DPM_TOPIC_URL = 'https://www.dpm.org.cn/topic/onegold.html'
+export const DPM_TOPIC_NAME = '故宫博物院「一寸缂丝一寸金」专题'
+
 export const ERAS = [
   {
     id: 'tang',
@@ -22,18 +25,21 @@ export const ERAS = [
       {
         src: '/images/history/tang-qianziwen.jpg',
         title: '缂丝孙过庭书千字文卷首包',
+        credit: '原始出处：辽宁省博物馆藏 · 图片据项目所提供参考图，原始版权归辽宁省博物馆所有',
         meta: '唐 · 辽宁省博物馆藏',
         note: '图注年代依所提供资料。',
       },
       {
         src: '/images/history/tang-belt.png',
         title: '几何菱纹缂丝腰带',
+        credit: '原始出处：新疆博物馆藏 · 图片据项目所提供参考图，原始版权归新疆博物馆所有',
         meta: '唐 · 新疆博物馆藏',
         note: '唐代缂丝多为丝带等实用品，以平缂为主，花地交接处有明显「水路」。',
       },
       {
         src: '/images/history/tang-babao.jpg',
         title: '缂丝八宝带残件',
+        credit: '原始出处：大英博物馆藏（敦煌藏经洞出土）· 图片据项目所提供参考图，原始版权归大英博物馆所有',
         meta: '唐 · 敦煌藏经洞出土 · 大英博物馆藏',
         note: '',
       },
@@ -59,43 +65,49 @@ export const ERAS = [
       {
         src: '/images/history/song-liantang.jpg',
         title: '莲塘乳鸭图',
+        credit: '原始出处：上海博物馆藏 · 图片据项目所提供参考图，原始版权归上海博物馆所有',
         meta: '南宋 · 朱克柔 · 上海博物馆藏',
         note: '朱克柔，南宋云间人，画家兼工缂丝，创长短戗（又称「朱缂」），运丝如笔，精巧绝伦。',
       },
       {
         src: '/images/history/song-qiushan.jpg',
         title: '秋山诗意',
+        credit: '原始出处：台北故宫博物院藏 · 图片据项目所提供参考图，原始版权归台北故宫博物院所有',
         meta: '南宋 · 沈子蕃 · 台北故宫博物院藏',
         note: '沈子蕃，南宋吴郡人，以书画为粉本，设色高雅古朴。',
       },
       {
         src: '/images/history/song-ziluan.jpg',
         title: '紫鸾天鹿谱',
+        credit: '原始出处：北京故宫博物院藏 · 图片据项目所提供参考图，原始版权归北京故宫博物院所有',
         meta: '宋 · 北京故宫博物院藏',
         note: '',
       },
       {
         src: '/images/history/song-fugui.jpg',
         title: '富贵长春图轴',
+        credit: '原始出处：台北故宫博物院藏 · 图片据项目所提供参考图，原始版权归台北故宫博物院所有',
         meta: '宋 · 台北故宫博物院藏',
         note: '',
       },
       {
         src: '/images/history/song-shuse.jpg',
         title: '缂丝郭熙《树色平远图》卷包首',
+        credit: '原始出处：大都会艺术博物馆藏 · 图片据项目所提供参考图，原始版权归大都会艺术博物馆所有',
         meta: '宋 · 大都会艺术博物馆藏',
         note: '北宋缂丝多用作书画包首或经卷封面。',
       },
       {
         src: '/images/history/song-shenjun.jpg',
         title: '缂丝牡丹纹包首（韩干《神骏图》卷）',
+        credit: '原始出处：辽宁省博物馆藏 · 图片据项目所提供参考图，原始版权归辽宁省博物馆所有',
         meta: '宋 · 纵 28.1、横 21.2 厘米 · 辽宁省博物馆藏',
         note: '',
       },
     ],
     moreWorks: [
-      { src: '/images/history/fang-lihua.jpg', title: '《摹沈子蕃梨花双鸠》', meta: '所提供资料未注年代与藏地，仅作延伸观看' },
-      { src: '/images/history/fang-sanqiu.jpg', title: '《摹崔白三秋图》', meta: '所提供资料未注年代与藏地，仅作延伸观看' },
+      { src: '/images/history/fang-lihua.jpg', title: '《摹沈子蕃梨花双鸠》', meta: '所提供资料未注年代与藏地，仅作延伸观看', credit: '原始出处：所提供资料未注年代与藏地 · 图片据项目所提供参考图，仅作延伸观看' },
+      { src: '/images/history/fang-sanqiu.jpg', title: '《摹崔白三秋图》', meta: '所提供资料未注年代与藏地，仅作延伸观看', credit: '原始出处：所提供资料未注年代与藏地 · 图片据项目所提供参考图，仅作延伸观看' },
     ],
     plates: [],
     source: '故宫博物院「一寸缂丝一寸金」专题 · 历代缂丝鉴识 / 缂丝名匠',
@@ -118,6 +130,7 @@ export const ERAS = [
       {
         src: '/images/history/yuan-baxian.jpg',
         title: '缂丝八仙图轴',
+        credit: '原始出处：清宫旧藏（原藏御书房）· 图片据项目所提供参考图，原始版权归原收藏机构所有',
         meta: '元 · 100×45 厘米 · 清宫旧藏，原藏御书房',
         note: '仿工笔勾勒法缂八仙向南极仙翁祝寿；平缂表现服装色彩，色变处用搭梭使两色交界「既有明显裂隙又紧密相连」；山石用长短戗、木梳戗、掺和戗，少量缂金增富丽气。',
       },
@@ -148,6 +161,7 @@ export const ERAS = [
       {
         src: '/images/history/ming-shinv.jpg',
         title: '缂丝仕女',
+        credit: '原始出处：法国吉美博物馆藏 · 图片据项目所提供参考图，原始版权归法国吉美博物馆所有',
         meta: '明 · 法国吉美博物馆藏',
         note: '明代缂丝除传统花鸟外，更多表现人物形象与故事情节。',
       },
@@ -178,6 +192,7 @@ export const ERAS = [
       {
         src: '/images/history/qing-moyunshi.jpg',
         title: '缂丝御笔墨云室记手卷',
+        credit: '原始出处：中国嘉德 2016 年秋拍拍品 · 图片据项目所提供参考图，仅作展览参照',
         meta: '清乾隆 · 中国嘉德 2016 年秋拍拍品',
         note: '图注依所提供资料；拍品图仅作展览参照。',
       },

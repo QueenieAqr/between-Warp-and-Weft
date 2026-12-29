@@ -19,6 +19,7 @@ export default function WorkshopScene({ period, onExit, onEnterWorkbench }) {
   const [greetIdx, setGreetIdx] = useState(0)
   const [ready, setReady] = useState(false)
   const timers = useRef([])
+  const taskRef = useRef(null)
 
   useEffect(() => {
     const list = timers.current
@@ -28,6 +29,16 @@ export default function WorkshopScene({ period, onExit, onEnterWorkbench }) {
       list.forEach((t) => window.clearTimeout(t))
     }
   }, [])
+
+  // 窄屏下进入下一件机上事时，把任务区滚到视口中部，免得上一步的按钮停在屏外
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia?.('(max-width: 1024px)').matches) return
+    const el = taskRef.current
+    if (!el) return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const t = window.setTimeout(() => el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }), 120)
+    return () => window.clearTimeout(t)
+  }, [step, greetIdx])
 
   const stepIndex = STEP_INDEX[step] ?? -1
   const isGreet = step === 'greet'
@@ -73,7 +84,7 @@ export default function WorkshopScene({ period, onExit, onEnterWorkbench }) {
           </p>
         </div>
 
-        <div className="workshop__taskarea ws-reveal">
+        <div className="workshop__taskarea ws-reveal" ref={taskRef}>
           {(step === 'intro' || isGreet) && (
             <div className="workshop__start">
               <button type="button" className="btn-line btn-line--ink" onClick={advance}>

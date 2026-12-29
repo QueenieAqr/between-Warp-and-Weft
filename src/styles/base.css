@@ -303,3 +303,38 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============ 手机端基础适配 ============ */
+
+@media (max-width: 760px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  summary {
+    touch-action: manipulation;
+  }
+
+  .btn-line {
+    min-height: 50px;
+    padding: 14px 22px 14px 18px;
+    gap: 12px;
+    font-size: 19px;
+    letter-spacing: 0.22em;
+  }
+
+  .btn-line__glyph {
+    width: 24px;
+  }
+
+  .warp-index {
+    display: none;
+  }
+}

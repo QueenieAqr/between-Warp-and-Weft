@@ -148,6 +148,10 @@
   padding: 0 clamp(22px, 4.5vw, 72px);
 }
 
+.map__map {
+  min-width: 0;
+}
+
 .map__stage {
   position: relative;
   overflow: hidden;
@@ -215,7 +219,7 @@
 .map__inset {
   position: absolute;
   left: 12px;
-  bottom: 30px;
+  bottom: 12px;
   width: clamp(78px, 7.6vw, 108px);
   border: 1px solid rgba(27, 36, 33, 0.3);
   background: #f4eddd;
@@ -228,16 +232,41 @@
   height: auto;
 }
 
-.map__note {
+/* 审图号：按标准地图使用要求醒目标示于图面右下角 */
+.map__approval {
   position: absolute;
-  left: 138px;
-  right: 12px;
-  bottom: 8px;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border: 1px solid rgba(27, 36, 33, 0.28);
+  background: rgba(247, 242, 230, 0.92);
   font-family: var(--f-bold);
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.5;
-  color: var(--c-ink-faint);
+  letter-spacing: 0.04em;
+  color: var(--c-ink-warm);
   pointer-events: none;
+  white-space: nowrap;
+}
+
+.map__note {
+  margin-top: 8px;
+  font-family: var(--f-bold);
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--c-ink-faint);
+}
+
+.map__note a {
+  margin-left: 6px;
+  color: var(--c-bronze);
+  text-decoration: none;
+  border-bottom: 1px solid var(--c-bronze-soft);
+  white-space: nowrap;
+}
+
+.map__note a:hover {
+  color: var(--c-ink-warm);
 }
 
 .map__detail {
@@ -741,6 +770,55 @@
   margin-top: 20px;
 }
 
+.film__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 20px;
+}
+
+.film__actions .film__btn {
+  margin-top: 0;
+}
+
+.film__trailerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 201, 142, 0.55);
+  border-radius: 0;
+  background: none;
+  color: var(--c-gold-light);
+  font-family: var(--f-main);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition:
+    color 0.2s linear,
+    border-color 0.2s linear;
+}
+
+.film__trailerBtn:hover {
+  color: var(--c-silk);
+  border-color: var(--c-silk);
+}
+
+.film__trailerBtn .film__tri {
+  border-left-color: currentColor;
+}
+
+.film__source {
+  margin-top: 16px;
+  font-family: var(--f-bold);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(239, 233, 219, 0.42);
+}
+
 .film__people {
   margin-top: 24px;
   padding-top: 16px;
@@ -787,87 +865,6 @@
   color: rgba(239, 233, 219, 0.72);
 }
 
-
-/* 影院层 */
-
-.cine {
-  position: fixed;
-  inset: 0;
-  z-index: 145;
-  display: flex;
-  flex-direction: column;
-  background: rgba(4, 8, 7, 0.985);
-  color: var(--c-silk);
-  animation: about-fade 0.22s linear both;
-}
-
-.cine__bar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px clamp(16px, 3vw, 36px);
-  border-bottom: 1px solid rgba(239, 233, 219, 0.12);
-}
-
-.cine__bar b {
-  font-family: var(--f-main);
-  font-weight: 400;
-  font-size: 18px;
-  letter-spacing: 0.08em;
-}
-
-.cine__bar span {
-  margin-left: 12px;
-  font-family: var(--f-main);
-  font-size: 12.5px;
-  letter-spacing: 0.06em;
-  color: var(--c-silk-faint);
-}
-
-.cine__close {
-  padding: 6px 14px;
-  border: 1px solid rgba(200, 160, 86, 0.45);
-  border-radius: 0;
-  background: none;
-  color: var(--c-gold-light);
-  font-family: var(--f-main);
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-}
-
-.cine__close:hover {
-  border-color: var(--c-gold-light);
-  color: var(--c-silk);
-}
-
-.cine__stage {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px clamp(12px, 3vw, 40px) 24px;
-}
-
-.cine__stage video {
-  width: 100%;
-  max-width: min(1280px, 94vw);
-  max-height: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  outline: none;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
-}
-
-.cine__err {
-  font-family: var(--f-narr);
-  font-size: 16px;
-  color: var(--c-gold-light);
-  text-align: center;
-}
 
 /* ============ ③ 未来展望 ============ */
 
@@ -1018,5 +1015,281 @@
   .map__site.is-active .map__pulse {
     animation: none;
     opacity: 0.7;
+  }
+}
+
+/* ============ 手机端（≤ 760px）============ */
+
+@media (max-width: 760px) {
+  .today__head {
+    padding: 14px 16px 0;
+  }
+  .today__kicker {
+    font-size: 11.5px;
+    letter-spacing: 0.18em;
+  }
+  .today__title {
+    font-size: 31px;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+  }
+  .today__stats {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .today__stats b {
+    font-size: 20px;
+  }
+  .today__stats span {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+    font-size: 11.5px;
+  }
+
+  .map__filters {
+    gap: 4px 2px;
+    margin-top: 10px;
+    padding: 0 16px;
+  }
+  .map__filter {
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .map__filter + .map__filter {
+    margin-left: 2px;
+  }
+  .map__layout {
+    gap: 18px;
+    margin-top: 10px;
+    padding: 0 16px;
+  }
+  .map__stage {
+    overflow: visible;
+  }
+  .map__inset {
+    left: 8px;
+    bottom: 8px;
+    width: 84px;
+  }
+  .map__approval {
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+  .map__label {
+    font-size: 12px;
+  }
+  .map__count {
+    font-size: 9px;
+  }
+  .map__site .map__dot {
+    r: 8px;
+  }
+  .map__site .map__pulse {
+    r: 14px;
+  }
+  .map__note {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .map__detail {
+    padding: 14px 0 8px;
+  }
+  .map__cityTabs {
+    gap: 2px 6px;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+  }
+  .map__cityTabs button {
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+  .map__place b {
+    font-size: 20px;
+  }
+  .map__org {
+    font-size: 21px;
+  }
+  .map__people {
+    font-size: 13px;
+  }
+  .map__fig img {
+    max-height: 240px;
+  }
+  .map__fig figcaption span {
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+  .map__fig figcaption a {
+    padding: 6px 0;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .map__block h3 {
+    font-size: 13px;
+  }
+  .map__block p {
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+  .map__block .map__innov {
+    font-size: 15px;
+  }
+  .map__sources {
+    gap: 8px;
+    padding-left: 16px;
+  }
+  .map__sources li {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .map__sources a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+  .map__foot {
+    margin-top: 18px;
+    padding: 16px 16px 0;
+    gap: 18px;
+  }
+  .map__clues span {
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+  .map__cityList > div {
+    gap: 0 4px;
+  }
+  .map__cityList > div button {
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+  .map__notes summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .map__notes li {
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  /* 纪录片 */
+  .film {
+    gap: 22px;
+    padding: 32px 16px;
+  }
+  .film__poster {
+    aspect-ratio: 16 / 9;
+  }
+  .film__play {
+    right: 8px;
+    bottom: 8px;
+    min-height: 44px;
+    padding: 8px 2px;
+    font-size: 15px;
+  }
+  .film__posterNote {
+    left: 10px;
+    bottom: 12px;
+    max-width: 46%;
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+  .film__title {
+    font-size: 42px;
+  }
+  .film__tagline {
+    font-size: 16px;
+  }
+  .film__intro {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .film__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .film__actions .film__btn {
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 16px;
+    font-size: 18px;
+  }
+  .film__trailerBtn {
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid rgba(232, 201, 142, 0.42);
+    font-size: 15px;
+  }
+  .film__people {
+    margin-top: 20px;
+  }
+  .film__people b {
+    font-size: 18px;
+  }
+  .film__people p {
+    font-size: 13.5px;
+  }
+  .film__source {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* 未来展望 */
+  .future {
+    padding: 36px 16px 58px;
+  }
+  .future__title {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+  .future__list {
+    margin-top: 22px;
+  }
+  .future__list li {
+    padding: 16px 0 12px;
+  }
+  .future__list li + li {
+    padding-left: 0;
+  }
+  .future__list h3 {
+    font-size: 20px;
+  }
+  .future__list p {
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+  .future__close {
+    margin-top: 30px;
+    padding-top: 26px;
+  }
+  .future__line {
+    font-size: 21px;
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+  }
+  .future__cta {
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 18px;
+  }
+  .future__hint {
+    font-size: 13px;
+    line-height: 1.7;
   }
 }

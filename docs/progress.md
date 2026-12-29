@@ -1,8 +1,10 @@
 # 《经纬之间》工作进度存档
 
-> 更新：2026-12-20　｜　接续工作时先读本文件，再读 `docs/cultural-facts.md`（`CLAUDE.md` 部分条目待同步：改版当天该文件被 Word 占用无法写入，改动已全部记在本文件与 `docs/new-site-plan.md`）。
+> 更新：2026-12-29　｜　接续工作时先读本文件，再读 `docs/cultural-facts.md`（`CLAUDE.md` 部分条目待同步：改版当天该文件被 Word 占用无法写入，改动已全部记在本文件与 `docs/new-site-plan.md`）。
 
 ## 一句话现状
+
+**2026-12-29 新增（已完成）**：① 纪录片《经纬流年》**预告版（1:29）**上站，首页「认识缂丝」新增醒目播放入口（首屏深墨按钮「纪录片预告 · 1:29」+ 首屏下方玄黛影院带 `.dw-film`，`CineModal` 全屏播放），「当代新生」纪录片区同时可看正片 6:40 / 预告片 1:29；② 全站图片与资料补齐「原始出处」标注（首页大图与放大层、赛博画廊配图、历史每幅作品图与放大层、当代点位图、纪录片、关于本展分项列表）；③ 地图底图改用**带审图号 GS（2024）0650号**的天地图「行政区划可视化」省级官方数据（34 省 + 8 组境界线，含南海诸岛与十段线），图面右下角/图注/资料说明/关于本展均标注审图号；④ **手机端（≤760px）适配**：顶栏两行、44px+ 触控目标、对比表改纵向分组卡、各板块/浮层逐屏重排。`npm run build` 通过；`shoot_site.py` / `shoot_workbench.py` / `shoot_workshop.py` / `shoot_entry.py` 回归无报错；390/360 宽手机流程自检通过。
 
 **2026-12-20 新站结构改版完成（P0–P6 全部落地）**：网站从单一沉浸体验扩展为「**品牌开场动画 → 顶部固定导航 + 四个 Tab**」的数字非遗展览网站——
 `01 认识缂丝`（缂丝是什么 · 数据带 · 工艺对比 · 探索织造原理［复用工作台「通经断纬」「正反面」两组件 embedded 模式］ · 赛博画廊 17 类技法轮盘）→ `02 千年织造`（五期环形轮转时间轴：唐·宋·元·明·清，仿 `reference/截图.webp` 的半环 + 顶点选中 + 下方内容版式）→ `03 当代新生`（14 处点位地图［真实省级边界 + 南海诸岛小图 + 三色类型筛选 + 详情/来源］· 纪录片《经纬流年》影院区［720p 网页版约 64MB 可播］· 未来展望）→ `04 时空工坊`（旧入口 → 工坊 → 工作台 → 作品卡**原样保留**；旧入口成为工坊门厅）。`npm run build` 通过（约 7s）；`shoot_site.py` 全流程无报错；旧 `shoot_workbench.py` / `shoot_workshop.py` / `shoot_entry.py`（已改新 URL）回归通过。
@@ -48,6 +50,7 @@ python tools/build_font_subset.py ".cache/fonts/package/汇文明朝体GBK.ttf" 
 | 五 | 数字作品卡（米白卡面、竖排题名题句、织女评语、PNG 导出） | 完成 |
 | 增 | 全站配乐（Otomusu《蓮池に舟を浮かべて》，右下角开关，首次手势淡入） | 完成 |
 | 六 | 新站结构改版（开场动画 + 顶栏四 Tab：认识缂丝 / 千年织造 / 当代新生 / 时空工坊；赛博画廊、环形时间轴、发展地图、纪录片、展望） | 完成（2026-12-20） |
+| 七 | 2026-12-29 精修：首页预告入口（1:29 预告版）、全站原始出处标注、带审图号标准地图底图（GS（2024）0650号）、手机端全站适配 | 完成（2026-12-29） |
 
 ## 目录与职责
 
@@ -215,7 +218,7 @@ src/
 - `src/scenes/Vestibule.jsx` + `vestibule.css`：早期占位场景，已无引用；按红线未删，可择机清理（需用户同意）。
 - 配乐为单曲循环；若日后要分场景配乐，可在 `MusicDock` 加切曲逻辑（注意仍受 Otomusu 条款约束）。
 - 汇文明朝体子集只含 GB2312 一级常用字 + 源码用字：新增界面文案若出现生僻字需重跑 `tools/build_font_subset.py`（Canvas 卡面已有思源宋体回退，DOM 文案回退到系统宋体）。
-- 响应式：桌面为主（≥1280 体验最佳）；≤1100/1024 有基础堆叠布局，移动端未逐屏精修。
+- 响应式：桌面为主（≥1280 体验最佳）；2026-12-29 已完成 ≤760px 手机端逐屏适配（390 / 360 宽自检通过）：顶栏两行（`--nav-h: 98px`）、触控目标 ≥44px、`body:has(浮层)` 隐藏配乐开关；平板 768–1100 宽沿用堆叠布局。
 - 无后端、无分享短链；作品不持久化（刷新即回到入口，配乐开关偏好除外；入坊上一期记在 sessionStorage）。
 - 性能：入口首帧逐像素织物在 1.5×DPR 下约 0.1–0.4s；DIY 换色重建纹理约 0.1s；如需进一步提速可把 `renderSilkCanvas` 放到 Web Worker 或缓存变色。
 - 待核实：P01–P07（见 `docs/cultural-facts.md`），尤其是织女服饰细节与「承空视之」原始出处。
@@ -260,3 +263,37 @@ src/
 - 线上验证（Playwright，2026-12-20）：首访显示开场动画、跳过进入 01 认识缂丝；字体（汇文明朝体）、首页《莲塘乳鸭图》、赛博画廊真迹图（长短戗）、千年织造元代《缂丝八仙图轴》、当代地图点位图、纪录片视频（readyState 4，时长 400s，可播放）、配乐音频（169s 起播）、时空工坊门厅画布与「入坊」按钮全部正常；**无 404、无控制台错误**。国内网络首次冷加载懒加载分包与字体较慢（约 10 秒），之后切换板块正常。
 - 更新方式：本地改动后 `git add -A && git commit -m "说明" && git push`，Actions 自动构建部署（约 1–2 分钟）；或在仓库 Actions 页手动 Run workflow。
 - 注意：`public/media/jingwei-liunian.mp4` 约 64MB，超过 GitHub 50MB 推荐值（未超过 100MB 硬限制），推送时会有 warning，不影响部署。
+
+
+### 2026-12-29 首页预告 + 出处标注 + 标准地图 + 手机适配
+
+**1. 纪录片预告版与首页入口**
+- 资源：`public/media/jingwei-liunian-trailer.mp4`（18.1MB，1280×720 H.264 + AAC，1:28.5）由资料包 `当代缂丝发展资料包/纪录片/预告版经纬流年.mp4` 以 ffmpeg `-c copy -movflags +faststart` 无损封装复制（未重编码）；`data/documentary.js` 新增 `trailerSrc / trailerDuration: '1:29' / videoDuration: '6:40' / source`。
+- 共用影院层：`components/site/CineModal.jsx` + `cine.css`（`<video controls autoPlay playsInline>`、加载时显示时长、ESC/关闭、聚焦返回、打开时派发 `jw:media` 压下配乐并隐藏 `MusicDock`；手机端标题/关闭按钮重排）。`TodayScene` 旧内联影院层移除，正片与预告片共用；`FilmSection` 新增「先看预告片 · 1:29」下划线按钮与来源行。
+- 首页入口（`DiscoverScene` 的 `WhatIsKesi`）：首屏按钮组第三个 `.btn-paper--film`「纪录片预告 · 1:29」（深墨底练丝字 + 缂金三角，无需滚动即见）；首屏下方 `HomeFilm` 玄黛影院带 `.dw-film`（左 16:9 项目封面 + 大播放按钮，右「经纬流年」大标题、主题句、简介、金框播放按钮与「正片 6:40 · 可在当代新生观看全片」、出处行）。两者均打开预告片 `CineModal`。
+
+**2. 原始出处标注**
+- `data/discover.js`：`heroCaption.source` 改为「原始出处：上海博物馆藏 · 图片据项目所提供参考图，原始版权归上海博物馆所有」；新增 `DPM_TOPIC`（含链接）与 `PACKAGE_SOURCE`。`DiscoverScene` 放大层传 `credit` 修正原 fallback 文案；对比表依据与非遗出处加链接。
+- `data/techniques.js`：4 幅配图 `credit` 改为「原始出处：××藏 …」（搭梭 KOSSU 图加原文 `url`）；`TechniqueGallery` 图注区渲染原文链接、放大层使用同一 `credit`，底部说明补全文字/图片/程序示意三类出处。
+- `data/historyEras.js`：14 幅作品图各加 `credit`（原藏机构/拍品 + 所提供参考图说明）；`HistoryScene` 图注下显示 `.hs__credit`、放大层拼接 `note + credit`、缩略图延伸图用自身 `credit`；时代出处行附专题原文链接。
+- `TodayScene`：图注外链前缀由「图源」改「原始出处」；地图右下角新增 `.map__approval` 审图号徽标，图下 `.map__note` 改静态说明并加数据来源链接；`contemporarySites.js` 的 `boundaries` 首条改为地图底图与审图号说明。
+- `documentary.js`：新增 `source`（本项目拍摄制作 · 素材出自《当代缂丝发展资料包》纪录片文件夹（正片 6:40、预告版 1:29）），用于首页影院带、预告片影院层与「当代新生」纪录片区。
+- `AboutDialog`：「资料与出处」重写为分项：文字资料（故宫专题链接 + 资料包）、历史作品图片（各收藏机构）、当代点位图片（各媒体/机构，逐图注明原文）、地图（天地图 GS（2024）0650号 + 送审提示）、程序绘制与原创图像、纪录片、配乐与字体；并在「展览怎么看」提到首页可先看 1 分 29 秒预告片。`site.css` 增加 `.about__body a/b` 与各出处链接样式。
+
+**3. 标准地图底图（带审图号）**
+- 数据：天地图「行政区划可视化」页面（`https://cloudcenter.tianditu.gov.cn/administrativeDivision`，页面标示「审图号：GS（2024）0650号」、数据更新时间 2026 年 10 月）。经其公开可视化接口 `/api/portal/region/map?gb=156000000&level=2` 取得省级数据（pako/gzip 压缩的 4 字节偏移整数编码 JSON），解码得 GeoJSON：42 个要素 = 34 个省级 MultiPolygon + 8 组 MultiLineString 境界线（其中 156990000 含 10 段南海线段），共约 7.5 万点。官方「下载数据」按钮需登录，本页使用同一可视化接口返回的公开数据。
+- 生成：`tools/build_china_geo.py`（输入 `.cache/region_2.json` 不入库）→ `src/data/chinaGeo.js`（约 710KB）：沿用投影 x=(lon−73)×10、y=(54.5−lat)×10、保留 0.1 单位；导出 `CHINA_PROVINCES`（原 `adcode/gb/name/d`）与 `CHINA_BOUNDARY_LINES`（`gb/name/d`）；审图号与出处常量移至 `data/mapSource.js`（避免「关于本展」主包引入整份边界数据）。
+- 渲染：`TodayScene` 省级面改 `fillRule="evenodd"`（保留洞），境界线以细墨实线绘制（含十段线），南海诸岛小图同样绘制省面 + 境界线；新增透明热区圆 `.map__hit`（r=15，便于手机点选）、`.map__label/.map__count/.map__dot` 类以便手机放大文字与圆点。审图号以「审图号：GS（2024）0650号」显示在图面右下角（`.map__approval`），图下注明底图名称、审图号、更新时间、叠加标注说明与送审提示。诚实口径：底图为投影重绘且叠加点位/文字，不宣称「无修改」，公开正式发布前须送审。
+
+**4. 手机端（≤760px）适配**
+- 全局：`index.html` viewport 加 `viewport-fit=cover`；`tokens.css` 手机端 `--nav-h: 98px; --pad-x: 16px`；`base.css` 手机端 `-webkit-text-size-adjust`、`touch-action: manipulation`、`.btn-line` 最小 50px 高、隐藏旧 `WarpIndex`。
+- 顶栏（`site.css`）：≤760px 两行——上行品牌印/字标 + 「关于本展」（44px 高），下行四 Tab 等宽（每个约 90px × 48px）；编号与英文隐藏；金线指示器仍相对 tabs 测量。
+- 认识缂丝（`discover.css`）：子导航两分卷等宽 48px；首屏按钮竖排通栏；首页影院带单列、播放按钮通栏；四则改单列；对比表 `dw-table` 隐藏，新增 `.dw-compare__cards` 纵向分组卡（每工艺：微图标 + 名称 + 三轴说明）；赛博画廊舞台 440px、节点字号缩小、按钮 44px、隐藏拖动提示、谱系索引按族分行、每项 40px 高；原理台顶栏换行、分卷通栏、主体可滚动、`LessonWeave/LessonSides` 采用既有 ≤1100 堆叠；放大层工具按钮 44px、标题/图注分行。
+- 千年织造（`history.css`）：时期 dots 整行均分、44px 高；面板单列、字段标签列 64px 不换行；环形时间轴 224px、单幅作品图最高 36vh、两侧箭头 44px。
+- 当代新生（`today.css`）：统计行换行；筛选/城市切换/按城市浏览 44px 高；地图竖向排布、图下说明改静态段落、SVG 标签字体增大（12px）、圆点与热区放大；详情栏无内滚；纪录片海报播放按钮 44px、两按钮通栏；未来展望单列、按钮通栏。
+- 时空工坊（`entry.css` 既有窄屏 + 新 `workshop.css` / `workbench.css` / `card.css` 追加）：门厅沿用画布窄屏模式（全幅织物 + 遮罩 + 竖题名）；工坊织女高 32vh、隐藏横穿文字的布景线描、步骤切换自动将任务区滚入视口、问答选项 48px 高；工作台三课沿用既有堆叠；作品卡操作区通栏、换句/链接 44px 高；配乐开关 44px 高并在任意浮层打开时通过 `body:has(...)` 隐藏。
+- 自检：390×844 与 360×740（移动模拟、触屏）下 `document.documentElement.scrollWidth === innerWidth`；顶栏/子导航/影院带均无横向溢出；工坊 → 工作台三课 → 作品卡 → 导出 PNG 全流程通过；手机端主面板 <40px 高按钮审计为空。
+
+**5. 新增/变更文件**：`src/components/site/CineModal.jsx`、`src/components/site/cine.css`、`src/data/mapSource.js`、`tools/build_china_geo.py`；变更 `DiscoverScene.jsx`、`TodayScene.jsx`、`HistoryScene.jsx`、`WorkshopScene.jsx`、`TechniqueGallery.jsx`、`AboutDialog.jsx`、`documentary.js`、`discover.js`、`techniques.js`、`historyEras.js`、`contemporarySites.js`、`chinaGeo.js`、`public/media/jingwei-liunian-trailer.mp4`、`index.html`、`tokens.css`、`base.css`、`site.css`、`discover.css`、`history.css`、`today.css`、`workshop.css`、`card.css`、`music.css`、字体子集（chars=3976 → 3.38MB）。
+
+**6. 自检记录（2026-12-29）**：`npm run build` 通过（约 8s；TodayScene 分包约 748KB，含新版 `chinaGeo` 710KB）；`shoot_site.py` 无报错；`shoot_workbench.py`（导出 PNG 4.58MB）、`shoot_workshop.py`（三期）、`shoot_entry.py` 无报错；桌面 1440/1280/768 与手机 390/360 截图逐屏目检；预告片 `<video>` 在桌面与手机均 `readyState=4`、时长 88.5s、可播放；文案扫描无「知识库 / kesi-craft / *.md / reference/ / DataV / 非标准地图」残留。

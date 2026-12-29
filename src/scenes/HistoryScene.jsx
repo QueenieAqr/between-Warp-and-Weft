@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ZoomViewer from '../components/discover/ZoomViewer.jsx'
 import { asset } from '../engine/asset.js'
-import { ERAS } from '../data/historyEras.js'
+import { DPM_TOPIC_NAME, DPM_TOPIC_URL, ERAS } from '../data/historyEras.js'
 import { getEraEmblem } from '../engine/eraEmblem.js'
 import '../components/history/history.css'
 
@@ -306,7 +306,7 @@ export default function HistoryScene() {
                       src: asset(currentWork.src),
                       title: currentWork.title,
                       meta: currentWork.meta,
-                      credit: currentWork.note || '图片为所提供参考图，仅作展览展示',
+                      credit: [currentWork.note, currentWork.credit].filter(Boolean).join('　'),
                     })
                   }
                   aria-label={`放大查看《${currentWork.title}》`}
@@ -318,6 +318,7 @@ export default function HistoryScene() {
                   <b>{currentWork.title}</b>
                   <span>{currentWork.meta}</span>
                   {currentWork.note && <em>{currentWork.note}</em>}
+                  {currentWork.credit && <em className="hs__credit">{currentWork.credit}</em>}
                 </figcaption>
               </figure>
               {works.length + extra.length > 1 && (
@@ -331,7 +332,7 @@ export default function HistoryScene() {
                         if (i < works.length) setWorkIdx(i)
                         else {
                           setWorkIdx(0)
-                          setViewer({ src: asset(w.src), title: w.title, meta: w.meta, credit: '图片为所提供参考图，仅作展览展示' })
+                          setViewer({ src: asset(w.src), title: w.title, meta: w.meta, credit: w.credit || '图片据项目所提供参考图，仅作延伸观看' })
                         }
                       }}
                       title={`${w.title} · ${w.meta}`}
@@ -366,7 +367,13 @@ export default function HistoryScene() {
             </div>
           )}
 
-          <p className="hs__source">出处：{era.source}。作品图注沿用所提供参考图，原始版权归各收藏机构所有。</p>
+          <p className="hs__source">
+            资料出处：{era.source}（
+            <a href={DPM_TOPIC_URL} target="_blank" rel="noreferrer">
+              {DPM_TOPIC_NAME} · 原文 ↗
+            </a>
+            ）。作品图下方逐幅注明原始出处，原始版权归各收藏机构所有。
+          </p>
         </div>
       </div>
 

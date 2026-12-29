@@ -473,3 +473,211 @@
     transition: none;
   }
 }
+
+/* —— 关于本展：资料出处链接 —— */
+
+.about__body a {
+  color: var(--c-bronze);
+  text-decoration: none;
+  border-bottom: 1px solid var(--c-bronze-soft);
+  word-break: break-word;
+}
+
+.about__body a:hover {
+  color: var(--c-ink-warm);
+  border-bottom-color: var(--c-ink-warm);
+}
+
+.about__body b {
+  font-weight: 600;
+  color: var(--c-ink-warm);
+}
+
+/* —— 资料出处链接（认识缂丝 / 千年织造 / 赛博画廊通用） —— */
+
+.dw-src a,
+.tg__source a,
+.tg__credit a,
+.hs__source a {
+  color: var(--c-bronze);
+  text-decoration: none;
+  border-bottom: 1px solid var(--c-bronze-soft);
+  word-break: break-word;
+}
+
+.dw-src a:hover,
+.tg__source a:hover,
+.tg__credit a:hover,
+.hs__source a:hover {
+  color: var(--c-ink-warm);
+  border-bottom-color: var(--c-ink-warm);
+}
+
+.tg__source a,
+.tg__credit a,
+.hs__source a {
+  color: var(--c-gold-light);
+  border-bottom-color: rgba(232, 201, 142, 0.42);
+}
+
+.tg__source a:hover,
+.tg__credit a:hover,
+.hs__source a:hover {
+  color: var(--c-silk);
+  border-bottom-color: var(--c-silk);
+}
+
+/* ============ 手机端（≤ 760px）：顶栏两行 + 浮层适配 ============ */
+
+@media (max-width: 760px) {
+  .topnav {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0;
+    height: var(--nav-h);
+    padding: 0 10px;
+  }
+
+  .topnav__brand {
+    order: 1;
+    height: 44px;
+    gap: 8px;
+    padding: 0 6px 0 2px;
+  }
+
+  .topnav__brand .seal {
+    --seal-size: 28px;
+  }
+
+  .topnav__brand .seal {
+    transform: rotate(-1.5deg);
+  }
+
+  .topnav__wordmark b {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+
+  .topnav__wordmark i {
+    display: none;
+  }
+
+  .topnav__about {
+    order: 2;
+    margin-left: auto;
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .topnav__tabs {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    justify-content: space-between;
+  }
+
+  .topnav__tab {
+    flex: 1 1 0;
+    grid-template-columns: auto;
+    justify-items: center;
+    align-content: center;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+
+  .topnav__num,
+  .topnav__en {
+    display: none;
+  }
+
+  .topnav__name {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14.5px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+  }
+
+  .topnav__indicator::after {
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+  }
+
+  /* 关于本展浮层 */
+  .about {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .about__card {
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding: 20px 16px 16px;
+  }
+
+  .about__head {
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .about__title {
+    font-size: 27px;
+  }
+
+  .about__sub {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .about__close {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+  }
+
+  .about__body section {
+    padding: 12px 0;
+  }
+
+  .about__body h3 {
+    font-size: 15px;
+  }
+
+  .about__body p {
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+
+  .about__foot {
+    padding-top: 12px;
+  }
+
+  .about__link {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .about__tip {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .topnav__name {
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-width: 760px) {
+  .topnav__about {
+    min-height: 44px;
+  }
+}

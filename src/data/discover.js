@@ -9,9 +9,17 @@ export const DISCOVER_HERO = {
   heroCaption: {
     title: '《莲塘乳鸭图》',
     meta: '南宋 · 朱克柔 · 上海博物馆藏',
-    source: '图片为所提供参考图，仅作展览展示',
+    source: '原始出处：上海博物馆藏 · 图片据项目所提供参考图，原始版权归上海博物馆所有',
   },
 }
+
+// 资料出处（公开名称，界面上可点击）
+export const DPM_TOPIC = {
+  name: '故宫博物院「一寸缂丝一寸金——故宫博物院藏缂丝画精品展」专题',
+  short: '故宫博物院「一寸缂丝一寸金」专题',
+  url: 'https://www.dpm.org.cn/topic/onegold.html',
+}
+export const PACKAGE_SOURCE = '当代缂丝发展资料包（公开资料整理，检索与核实截至 2026-12-20）'
 
 export const DISCOVER_FACTS = [
   {
